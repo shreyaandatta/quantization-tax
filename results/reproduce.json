@@ -1,0 +1,69 @@
+{
+  "n_passages": 100,
+  "models": {
+    "shipped": {
+      "hinglish": {
+        "n": 300,
+        "recall@1": 0.51,
+        "recall@6": 0.9066666666666666,
+        "mrr": 0.6741370272809605
+      },
+      "english": {
+        "n": 200,
+        "recall@1": 0.63,
+        "recall@6": 0.935,
+        "mrr": 0.7625016670511152
+      }
+    },
+    "fp32": {
+      "hinglish": {
+        "n": 300,
+        "recall@1": 0.5333333333333333,
+        "recall@6": 0.9066666666666666,
+        "mrr": 0.6861370701960539
+      },
+      "english": {
+        "n": 200,
+        "recall@1": 0.64,
+        "recall@6": 0.935,
+        "mrr": 0.7692189740406653
+      }
+    },
+    "pytorch": {
+      "hinglish": {
+        "n": 300,
+        "recall@1": 0.5333333333333333,
+        "recall@6": 0.9066666666666666,
+        "mrr": 0.6861370701960539
+      },
+      "english": {
+        "n": 200,
+        "recall@1": 0.64,
+        "recall@6": 0.935,
+        "mrr": 0.7692189740406653
+      }
+    }
+  },
+  "cosine_fp32_vs_pytorch": {
+    "mean": 1.0,
+    "min": 0.9999994039535522,
+    "n_texts": 600
+  },
+  "cosine_shipped_vs_fp32": {
+    "mean": 0.9901658296585083,
+    "min": 0.9702521562576294,
+    "n_texts": 600
+  },
+  "recall@1_loss_points_fp32_minus_shipped": {
+    "hinglish": 2.3333333333333317,
+    "english": 1.0000000000000009
+  },
+  "gate": {
+    "expected_recall@6": {
+      "hinglish": 0.907,
+      "english": 0.935
+    },
+    "tolerance": 0.005,
+    "passed": true
+  }
+}
