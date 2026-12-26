@@ -1,0 +1,1554 @@
+{
+ "model": "e5-base",
+ "questions_per_language": 40,
+ "split": "belebele dev",
+ "seed": 42,
+ "token_table_error": {
+  "eng_Latn": {
+   "uint8_one_scale": 0.014874781016260386,
+   "tab4": 0.08207670599222183
+  },
+  "hin_Deva": {
+   "uint8_one_scale": 0.015043294057250023,
+   "tab4": 0.0827677734196186
+  },
+  "hin_Latn": {
+   "uint8_one_scale": 0.01442318083718419,
+   "tab4": 0.08108516409993172
+  }
+ },
+ "median_over_layers": {
+  "eng_Latn": {
+   "weights": 0.00916675291955471,
+   "activation": 0.051920268684625626,
+   "activation_per_row": 0.039638783782720566,
+   "both": 0.053215411491692066
+  },
+  "hin_Deva": {
+   "weights": 0.00894325110130012,
+   "activation": 0.051950820721685886,
+   "activation_per_row": 0.03702602628618479,
+   "both": 0.053005389869213104
+  },
+  "hin_Latn": {
+   "weights": 0.009365311590954661,
+   "activation": 0.05635026004165411,
+   "activation_per_row": 0.040717579424381256,
+   "both": 0.05671108793467283
+  }
+ },
+ "layers_worst_first": [
+  {
+   "node": "/model/encoder/layer.11/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.03010115586221218,
+    "activation": 0.12702590227127075,
+    "activation_per_row": 0.192061148583889,
+    "both": 0.1305876448750496
+   },
+   "hin_Deva": {
+    "weights": 0.030615401454269886,
+    "activation": 0.1291879191994667,
+    "activation_per_row": 0.19670174270868301,
+    "both": 0.1326998919248581
+   },
+   "hin_Latn": {
+    "weights": 0.027307838201522827,
+    "activation": 0.11586952582001686,
+    "activation_per_row": 0.17242851853370667,
+    "both": 0.11913479492068291
+   }
+  },
+  {
+   "node": "/model/encoder/layer.4/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.013901931699365377,
+    "activation": 0.09880643710494041,
+    "activation_per_row": 0.06731239333748817,
+    "both": 0.09983095154166222
+   },
+   "hin_Deva": {
+    "weights": 0.014225427061319351,
+    "activation": 0.09803023189306259,
+    "activation_per_row": 0.06718246638774872,
+    "both": 0.09906784817576408
+   },
+   "hin_Latn": {
+    "weights": 0.016249356791377068,
+    "activation": 0.11278465762734413,
+    "activation_per_row": 0.07685462757945061,
+    "both": 0.11399512365460396
+   }
+  },
+  {
+   "node": "/model/encoder/layer.6/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.015356848482042551,
+    "activation": 0.09363291412591934,
+    "activation_per_row": 0.06736085191369057,
+    "both": 0.09481124579906464
+   },
+   "hin_Deva": {
+    "weights": 0.015826079063117504,
+    "activation": 0.09701666235923767,
+    "activation_per_row": 0.06980926543474197,
+    "both": 0.09824908152222633
+   },
+   "hin_Latn": {
+    "weights": 0.019145889207720757,
+    "activation": 0.11041193455457687,
+    "activation_per_row": 0.0859503522515297,
+    "both": 0.11217382177710533
+   }
+  },
+  {
+   "node": "/model/encoder/layer.5/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.014990855008363724,
+    "activation": 0.09561419114470482,
+    "activation_per_row": 0.06720101460814476,
+    "both": 0.09684561938047409
+   },
+   "hin_Deva": {
+    "weights": 0.01543203042820096,
+    "activation": 0.09740117564797401,
+    "activation_per_row": 0.06785209104418755,
+    "both": 0.09866409748792648
+   },
+   "hin_Latn": {
+    "weights": 0.018253344111144543,
+    "activation": 0.10966144502162933,
+    "activation_per_row": 0.08050263673067093,
+    "both": 0.11110089719295502
+   }
+  },
+  {
+   "node": "/model/encoder/layer.4/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.009131607133895159,
+    "activation": 0.08077562227845192,
+    "activation_per_row": 0.029717497527599335,
+    "both": 0.08136839792132378
+   },
+   "hin_Deva": {
+    "weights": 0.009422694332897663,
+    "activation": 0.08595569059252739,
+    "activation_per_row": 0.030238578096032143,
+    "both": 0.08650396764278412
+   },
+   "hin_Latn": {
+    "weights": 0.00921973679214716,
+    "activation": 0.1051383726298809,
+    "activation_per_row": 0.0282098650932312,
+    "both": 0.10557549446821213
+   }
+  },
+  {
+   "node": "/model/encoder/layer.3/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.013767504133284092,
+    "activation": 0.09727514535188675,
+    "activation_per_row": 0.07521448656916618,
+    "both": 0.09831032902002335
+   },
+   "hin_Deva": {
+    "weights": 0.013276427518576384,
+    "activation": 0.0940745547413826,
+    "activation_per_row": 0.07047391682863235,
+    "both": 0.09505387768149376
+   },
+   "hin_Latn": {
+    "weights": 0.014044922310858965,
+    "activation": 0.10010889917612076,
+    "activation_per_row": 0.07330895587801933,
+    "both": 0.10107490047812462
+   }
+  },
+  {
+   "node": "/model/encoder/layer.3/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.008688712492585182,
+    "activation": 0.08283005654811859,
+    "activation_per_row": 0.02937547955662012,
+    "both": 0.08326932787895203
+   },
+   "hin_Deva": {
+    "weights": 0.008951092138886452,
+    "activation": 0.08813979104161263,
+    "activation_per_row": 0.02782746311277151,
+    "both": 0.08855781331658363
+   },
+   "hin_Latn": {
+    "weights": 0.00942584965378046,
+    "activation": 0.09851568564772606,
+    "activation_per_row": 0.029002933762967587,
+    "both": 0.09888452291488647
+   }
+  },
+  {
+   "node": "/model/encoder/layer.5/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.009327042382210493,
+    "activation": 0.07781922072172165,
+    "activation_per_row": 0.027253000997006893,
+    "both": 0.07841792330145836
+   },
+   "hin_Deva": {
+    "weights": 0.008816245943307877,
+    "activation": 0.0839984379708767,
+    "activation_per_row": 0.027506562881171703,
+    "both": 0.08460526913404465
+   },
+   "hin_Latn": {
+    "weights": 0.00862511433660984,
+    "activation": 0.09622146561741829,
+    "activation_per_row": 0.025294575840234756,
+    "both": 0.09665882587432861
+   }
+  },
+  {
+   "node": "/model/encoder/layer.2/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.012152531649917364,
+    "activation": 0.09249735623598099,
+    "activation_per_row": 0.062494171783328056,
+    "both": 0.0931858941912651
+   },
+   "hin_Deva": {
+    "weights": 0.011635787785053253,
+    "activation": 0.08684146776795387,
+    "activation_per_row": 0.05509895458817482,
+    "both": 0.08758615329861641
+   },
+   "hin_Latn": {
+    "weights": 0.011888202745467424,
+    "activation": 0.0934537760913372,
+    "activation_per_row": 0.05839613080024719,
+    "both": 0.09430541098117828
+   }
+  },
+  {
+   "node": "/model/encoder/layer.9/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.017053212970495224,
+    "activation": 0.0808240957558155,
+    "activation_per_row": 0.07021034136414528,
+    "both": 0.08256217837333679
+   },
+   "hin_Deva": {
+    "weights": 0.018183200620114803,
+    "activation": 0.08576931804418564,
+    "activation_per_row": 0.07725628092885017,
+    "both": 0.08767060935497284
+   },
+   "hin_Latn": {
+    "weights": 0.018258515745401382,
+    "activation": 0.08684724569320679,
+    "activation_per_row": 0.07453340291976929,
+    "both": 0.0887606330215931
+   }
+  },
+  {
+   "node": "/model/encoder/layer.10/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.020948794670403004,
+    "activation": 0.09566895291209221,
+    "activation_per_row": 0.11515902355313301,
+    "both": 0.09794000536203384
+   },
+   "hin_Deva": {
+    "weights": 0.022015267051756382,
+    "activation": 0.10075389221310616,
+    "activation_per_row": 0.12167348340153694,
+    "both": 0.10322785377502441
+   },
+   "hin_Latn": {
+    "weights": 0.018962795846164227,
+    "activation": 0.08633072674274445,
+    "activation_per_row": 0.10184844955801964,
+    "both": 0.08833052963018417
+   }
+  },
+  {
+   "node": "/model/encoder/layer.11/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.012278238777071238,
+    "activation": 0.057413194328546524,
+    "activation_per_row": 0.09066470339894295,
+    "both": 0.05872884392738342
+   },
+   "hin_Deva": {
+    "weights": 0.011665039230138063,
+    "activation": 0.05325968749821186,
+    "activation_per_row": 0.08365289121866226,
+    "both": 0.05445890314877033
+   },
+   "hin_Latn": {
+    "weights": 0.018250111490488052,
+    "activation": 0.08620786294341087,
+    "activation_per_row": 0.13233788311481476,
+    "both": 0.08791671693325043
+   }
+  },
+  {
+   "node": "/model/encoder/layer.8/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.006250521866604686,
+    "activation": 0.06689079105854034,
+    "activation_per_row": 0.030704746954143047,
+    "both": 0.06713730841875076
+   },
+   "hin_Deva": {
+    "weights": 0.006235081935301423,
+    "activation": 0.07003697380423546,
+    "activation_per_row": 0.03221537545323372,
+    "both": 0.07034695148468018
+   },
+   "hin_Latn": {
+    "weights": 0.006181972799822688,
+    "activation": 0.08256948366761208,
+    "activation_per_row": 0.05960176885128021,
+    "both": 0.08277488499879837
+   }
+  },
+  {
+   "node": "/model/encoder/layer.2/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.008367568254470825,
+    "activation": 0.06905003637075424,
+    "activation_per_row": 0.029470285400748253,
+    "both": 0.06949368491768837
+   },
+   "hin_Deva": {
+    "weights": 0.008935410063713789,
+    "activation": 0.07178428396582603,
+    "activation_per_row": 0.029225931502878666,
+    "both": 0.0723082683980465
+   },
+   "hin_Latn": {
+    "weights": 0.01004174817353487,
+    "activation": 0.07979550957679749,
+    "activation_per_row": 0.02968422882258892,
+    "both": 0.08041185140609741
+   }
+  },
+  {
+   "node": "/model/encoder/layer.10/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.01122888270765543,
+    "activation": 0.057581786066293716,
+    "activation_per_row": 0.06636102125048637,
+    "both": 0.05870750918984413
+   },
+   "hin_Deva": {
+    "weights": 0.01159525103867054,
+    "activation": 0.05753919295966625,
+    "activation_per_row": 0.07053611800074577,
+    "both": 0.058623181656003
+   },
+   "hin_Latn": {
+    "weights": 0.015049826819449663,
+    "activation": 0.07549640908837318,
+    "activation_per_row": 0.08916429802775383,
+    "both": 0.07697544246912003
+   }
+  },
+  {
+   "node": "/model/encoder/layer.4/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.010695009957998991,
+    "activation": 0.0734005942940712,
+    "activation_per_row": 0.05027790367603302,
+    "both": 0.07419295981526375
+   },
+   "hin_Deva": {
+    "weights": 0.010761418379843235,
+    "activation": 0.07254792749881744,
+    "activation_per_row": 0.05039603263139725,
+    "both": 0.0733686201274395
+   },
+   "hin_Latn": {
+    "weights": 0.010895037092268467,
+    "activation": 0.0740872323513031,
+    "activation_per_row": 0.05077943950891495,
+    "both": 0.07493466138839722
+   }
+  },
+  {
+   "node": "/model/encoder/layer.9/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.008596151135861874,
+    "activation": 0.06359275802969933,
+    "activation_per_row": 0.03550464101135731,
+    "both": 0.06406839564442635
+   },
+   "hin_Deva": {
+    "weights": 0.008763470221310854,
+    "activation": 0.06830554082989693,
+    "activation_per_row": 0.0378923024982214,
+    "both": 0.06857743114233017
+   },
+   "hin_Latn": {
+    "weights": 0.008919408544898033,
+    "activation": 0.0725606232881546,
+    "activation_per_row": 0.0396416001021862,
+    "both": 0.0729297325015068
+   }
+  },
+  {
+   "node": "/model/encoder/layer.3/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.006055587902665138,
+    "activation": 0.07175512611865997,
+    "activation_per_row": 0.07104228809475899,
+    "both": 0.07203567400574684
+   },
+   "hin_Deva": {
+    "weights": 0.006004052935168147,
+    "activation": 0.06639565154910088,
+    "activation_per_row": 0.06562063470482826,
+    "both": 0.06669662892818451
+   },
+   "hin_Latn": {
+    "weights": 0.00660898769274354,
+    "activation": 0.07261903211474419,
+    "activation_per_row": 0.07066532224416733,
+    "both": 0.07291652634739876
+   }
+  },
+  {
+   "node": "/model/encoder/layer.1/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.00945146195590496,
+    "activation": 0.07141532376408577,
+    "activation_per_row": 0.04193193465471268,
+    "both": 0.07206092029809952
+   },
+   "hin_Deva": {
+    "weights": 0.009142018388956785,
+    "activation": 0.0683395192027092,
+    "activation_per_row": 0.03643420897424221,
+    "both": 0.0690070316195488
+   },
+   "hin_Latn": {
+    "weights": 0.009304773528128862,
+    "activation": 0.07030739262700081,
+    "activation_per_row": 0.03734982758760452,
+    "both": 0.07091707363724709
+   }
+  },
+  {
+   "node": "/model/encoder/layer.3/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.010867670178413391,
+    "activation": 0.07017077878117561,
+    "activation_per_row": 0.05443642660975456,
+    "both": 0.07112180814146996
+   },
+   "hin_Deva": {
+    "weights": 0.010687398724257946,
+    "activation": 0.06892634928226471,
+    "activation_per_row": 0.051711881533265114,
+    "both": 0.06975968182086945
+   },
+   "hin_Latn": {
+    "weights": 0.01063854293897748,
+    "activation": 0.06960665807127953,
+    "activation_per_row": 0.051237184554338455,
+    "both": 0.07040241733193398
+   }
+  },
+  {
+   "node": "/model/encoder/layer.3/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.011896885931491852,
+    "activation": 0.07031504437327385,
+    "activation_per_row": 0.05432812310755253,
+    "both": 0.07141106575727463
+   },
+   "hin_Deva": {
+    "weights": 0.01143978675827384,
+    "activation": 0.06777564436197281,
+    "activation_per_row": 0.05139264650642872,
+    "both": 0.06876834481954575
+   },
+   "hin_Latn": {
+    "weights": 0.011327840387821198,
+    "activation": 0.06854802370071411,
+    "activation_per_row": 0.05036667175590992,
+    "both": 0.06945893168449402
+   }
+  },
+  {
+   "node": "/model/encoder/layer.5/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.010327314492315054,
+    "activation": 0.06918790563941002,
+    "activation_per_row": 0.0484095960855484,
+    "both": 0.06990645080804825
+   },
+   "hin_Deva": {
+    "weights": 0.01024242164567113,
+    "activation": 0.06818521022796631,
+    "activation_per_row": 0.04823664017021656,
+    "both": 0.06891847029328346
+   },
+   "hin_Latn": {
+    "weights": 0.010791481006890535,
+    "activation": 0.06858225539326668,
+    "activation_per_row": 0.05095497518777847,
+    "both": 0.06941525265574455
+   }
+  },
+  {
+   "node": "/model/encoder/layer.4/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.01069605490192771,
+    "activation": 0.07050521299242973,
+    "activation_per_row": 0.04839848540723324,
+    "both": 0.0712134912610054
+   },
+   "hin_Deva": {
+    "weights": 0.010494600515812635,
+    "activation": 0.06795614957809448,
+    "activation_per_row": 0.04706793464720249,
+    "both": 0.06873628869652748
+   },
+   "hin_Latn": {
+    "weights": 0.01064726011827588,
+    "activation": 0.06846723333001137,
+    "activation_per_row": 0.04719464108347893,
+    "both": 0.06928583234548569
+   }
+  },
+  {
+   "node": "/model/encoder/layer.2/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.010780684184283018,
+    "activation": 0.06777605041861534,
+    "activation_per_row": 0.046031245961785316,
+    "both": 0.06868446245789528
+   },
+   "hin_Deva": {
+    "weights": 0.010258372407406569,
+    "activation": 0.0647587776184082,
+    "activation_per_row": 0.04158873297274113,
+    "both": 0.06559937074780464
+   },
+   "hin_Latn": {
+    "weights": 0.010429741349071264,
+    "activation": 0.06759483367204666,
+    "activation_per_row": 0.04259405843913555,
+    "both": 0.06841284036636353
+   }
+  },
+  {
+   "node": "/model/encoder/layer.6/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.01024298369884491,
+    "activation": 0.06687148287892342,
+    "activation_per_row": 0.048234542831778526,
+    "both": 0.06766756996512413
+   },
+   "hin_Deva": {
+    "weights": 0.010363501496613026,
+    "activation": 0.06747755035758018,
+    "activation_per_row": 0.04860323294997215,
+    "both": 0.06835350394248962
+   },
+   "hin_Latn": {
+    "weights": 0.010728769470006227,
+    "activation": 0.06684118881821632,
+    "activation_per_row": 0.05189267359673977,
+    "both": 0.06768624857068062
+   }
+  },
+  {
+   "node": "/model/encoder/layer.7/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.003543677390553057,
+    "activation": 0.05214451439678669,
+    "activation_per_row": 0.02356732916086912,
+    "both": 0.052298642694950104
+   },
+   "hin_Deva": {
+    "weights": 0.003532308037392795,
+    "activation": 0.0571767408400774,
+    "activation_per_row": 0.02506979089230299,
+    "both": 0.05729302205145359
+   },
+   "hin_Latn": {
+    "weights": 0.003571092733182013,
+    "activation": 0.0673542469739914,
+    "activation_per_row": 0.024895817041397095,
+    "both": 0.06743939220905304
+   }
+  },
+  {
+   "node": "/model/encoder/layer.8/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.015209111850708723,
+    "activation": 0.05436619184911251,
+    "activation_per_row": 0.06836850941181183,
+    "both": 0.056425467133522034
+   },
+   "hin_Deva": {
+    "weights": 0.015862995758652687,
+    "activation": 0.05766607075929642,
+    "activation_per_row": 0.0737408809363842,
+    "both": 0.05975287780165672
+   },
+   "hin_Latn": {
+    "weights": 0.01796666719019413,
+    "activation": 0.064395010471344,
+    "activation_per_row": 0.08515321835875511,
+    "both": 0.06678077578544617
+   }
+  },
+  {
+   "node": "/model/encoder/layer.2/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.010068515315651894,
+    "activation": 0.06584497168660164,
+    "activation_per_row": 0.0447933916002512,
+    "both": 0.06669441238045692
+   },
+   "hin_Deva": {
+    "weights": 0.009715467225760221,
+    "activation": 0.06295913457870483,
+    "activation_per_row": 0.04039947688579559,
+    "both": 0.06374058499932289
+   },
+   "hin_Latn": {
+    "weights": 0.009822039399296045,
+    "activation": 0.0660361498594284,
+    "activation_per_row": 0.04140261374413967,
+    "both": 0.06669735535979271
+   }
+  },
+  {
+   "node": "/model/encoder/layer.9/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.012023083865642548,
+    "activation": 0.05566750094294548,
+    "activation_per_row": 0.0492338091135025,
+    "both": 0.056932358071208
+   },
+   "hin_Deva": {
+    "weights": 0.012273170053958893,
+    "activation": 0.0569620244204998,
+    "activation_per_row": 0.05138004757463932,
+    "both": 0.05834977887570858
+   },
+   "hin_Latn": {
+    "weights": 0.014150895643979311,
+    "activation": 0.06435716524720192,
+    "activation_per_row": 0.055711619555950165,
+    "both": 0.06584837287664413
+   }
+  },
+  {
+   "node": "/model/encoder/layer.7/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.015544339083135128,
+    "activation": 0.05169602297246456,
+    "activation_per_row": 0.07154982537031174,
+    "both": 0.05413218028843403
+   },
+   "hin_Deva": {
+    "weights": 0.01666694227606058,
+    "activation": 0.05441067926585674,
+    "activation_per_row": 0.07867784425616264,
+    "both": 0.056814439594745636
+   },
+   "hin_Latn": {
+    "weights": 0.01888319104909897,
+    "activation": 0.062128229066729546,
+    "activation_per_row": 0.09109295904636383,
+    "both": 0.06498356908559799
+   }
+  },
+  {
+   "node": "/model/encoder/layer.0/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.00878269411623478,
+    "activation": 0.050716349855065346,
+    "activation_per_row": 0.03022975940257311,
+    "both": 0.05152944289147854
+   },
+   "hin_Deva": {
+    "weights": 0.008083955850452185,
+    "activation": 0.047304559499025345,
+    "activation_per_row": 0.02626439929008484,
+    "both": 0.04796967841684818
+   },
+   "hin_Latn": {
+    "weights": 0.010054474230855703,
+    "activation": 0.06262389943003654,
+    "activation_per_row": 0.03687036968767643,
+    "both": 0.063481904566288
+   }
+  },
+  {
+   "node": "/model/encoder/layer.9/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.010247961152344942,
+    "activation": 0.05910154804587364,
+    "activation_per_row": 0.08599411323666573,
+    "both": 0.05998331122100353
+   },
+   "hin_Deva": {
+    "weights": 0.010137868579477072,
+    "activation": 0.05848538503050804,
+    "activation_per_row": 0.0833919420838356,
+    "both": 0.05933571793138981
+   },
+   "hin_Latn": {
+    "weights": 0.01027671992778778,
+    "activation": 0.059328267350792885,
+    "activation_per_row": 0.07996547222137451,
+    "both": 0.060260821133852005
+   }
+  },
+  {
+   "node": "/model/encoder/layer.6/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.010593780782073736,
+    "activation": 0.06304683536291122,
+    "activation_per_row": 0.04538150317966938,
+    "both": 0.06392268091440201
+   },
+   "hin_Deva": {
+    "weights": 0.01052980124950409,
+    "activation": 0.06287194415926933,
+    "activation_per_row": 0.045302705839276314,
+    "both": 0.06367846578359604
+   },
+   "hin_Latn": {
+    "weights": 0.010338149964809418,
+    "activation": 0.05929665453732014,
+    "activation_per_row": 0.04622027091681957,
+    "both": 0.060156093910336494
+   }
+  },
+  {
+   "node": "/model/encoder/layer.5/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.010890319477766752,
+    "activation": 0.060965416952967644,
+    "activation_per_row": 0.042913515120744705,
+    "both": 0.06188761256635189
+   },
+   "hin_Deva": {
+    "weights": 0.010695182252675295,
+    "activation": 0.05945598892867565,
+    "activation_per_row": 0.041530806571245193,
+    "both": 0.06040448695421219
+   },
+   "hin_Latn": {
+    "weights": 0.010814071632921696,
+    "activation": 0.05811317078769207,
+    "activation_per_row": 0.043004030361771584,
+    "both": 0.0590300802141428
+   }
+  },
+  {
+   "node": "/model/encoder/layer.1/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.009201898705214262,
+    "activation": 0.0591425858438015,
+    "activation_per_row": 0.04074781574308872,
+    "both": 0.05988598242402077
+   },
+   "hin_Deva": {
+    "weights": 0.00890168733894825,
+    "activation": 0.056413399055600166,
+    "activation_per_row": 0.03580012544989586,
+    "both": 0.057140888646245
+   },
+   "hin_Latn": {
+    "weights": 0.008888021111488342,
+    "activation": 0.05793362110853195,
+    "activation_per_row": 0.03520902246236801,
+    "both": 0.05868621915578842
+   }
+  },
+  {
+   "node": "/model/encoder/layer.2/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.005681530572474003,
+    "activation": 0.05460488423705101,
+    "activation_per_row": 0.05092032067477703,
+    "both": 0.054911063984036446
+   },
+   "hin_Deva": {
+    "weights": 0.005481253145262599,
+    "activation": 0.04839729890227318,
+    "activation_per_row": 0.0453492421656847,
+    "both": 0.04873521998524666
+   },
+   "hin_Latn": {
+    "weights": 0.00599734834395349,
+    "activation": 0.0568702258169651,
+    "activation_per_row": 0.04991398938000202,
+    "both": 0.05722636543214321
+   }
+  },
+  {
+   "node": "/model/encoder/layer.4/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.005521129816770554,
+    "activation": 0.049332745373249054,
+    "activation_per_row": 0.03852975182235241,
+    "both": 0.04965260438621044
+   },
+   "hin_Deva": {
+    "weights": 0.005717819556593895,
+    "activation": 0.04704799875617027,
+    "activation_per_row": 0.03737854026257992,
+    "both": 0.04740440659224987
+   },
+   "hin_Latn": {
+    "weights": 0.006560820387676358,
+    "activation": 0.05583029426634312,
+    "activation_per_row": 0.04004780389368534,
+    "both": 0.056195810437202454
+   }
+  },
+  {
+   "node": "/model/encoder/layer.1/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.008225961588323116,
+    "activation": 0.05567942187190056,
+    "activation_per_row": 0.02960077580064535,
+    "both": 0.05623467266559601
+   },
+   "hin_Deva": {
+    "weights": 0.007995647843927145,
+    "activation": 0.05335584469139576,
+    "activation_per_row": 0.02465274278074503,
+    "both": 0.05396091379225254
+   },
+   "hin_Latn": {
+    "weights": 0.0080930613912642,
+    "activation": 0.05483715422451496,
+    "activation_per_row": 0.026415967382490635,
+    "both": 0.05542811006307602
+   }
+  },
+  {
+   "node": "/model/encoder/layer.10/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.016079487279057503,
+    "activation": 0.04023749940097332,
+    "activation_per_row": 0.04799041710793972,
+    "both": 0.043678971007466316
+   },
+   "hin_Deva": {
+    "weights": 0.016530098393559456,
+    "activation": 0.04822479747235775,
+    "activation_per_row": 0.049850646406412125,
+    "both": 0.05136258341372013
+   },
+   "hin_Latn": {
+    "weights": 0.01534184254705906,
+    "activation": 0.05283971689641476,
+    "activation_per_row": 0.05331987515091896,
+    "both": 0.05516949109733105
+   }
+  },
+  {
+   "node": "/model/encoder/layer.1/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.00968891242519021,
+    "activation": 0.043308986350893974,
+    "activation_per_row": 0.023795551620423794,
+    "both": 0.044499343261122704
+   },
+   "hin_Deva": {
+    "weights": 0.009045011829584837,
+    "activation": 0.04260505363345146,
+    "activation_per_row": 0.021687042899429798,
+    "both": 0.04364832863211632
+   },
+   "hin_Latn": {
+    "weights": 0.01216729637235403,
+    "activation": 0.0536863524466753,
+    "activation_per_row": 0.026415222324430943,
+    "both": 0.05505372770130634
+   }
+  },
+  {
+   "node": "/model/encoder/layer.5/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.005636247340589762,
+    "activation": 0.047959527000784874,
+    "activation_per_row": 0.04489993117749691,
+    "both": 0.04823176749050617
+   },
+   "hin_Deva": {
+    "weights": 0.00583862024359405,
+    "activation": 0.04981955885887146,
+    "activation_per_row": 0.04492342099547386,
+    "both": 0.0501038059592247
+   },
+   "hin_Latn": {
+    "weights": 0.006684098858386278,
+    "activation": 0.05426142364740372,
+    "activation_per_row": 0.04637957364320755,
+    "both": 0.05463718622922897
+   }
+  },
+  {
+   "node": "/model/encoder/layer.9/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.011382224969565868,
+    "activation": 0.049048641696572304,
+    "activation_per_row": 0.04308584704995155,
+    "both": 0.05030271224677563
+   },
+   "hin_Deva": {
+    "weights": 0.011883953586220741,
+    "activation": 0.05064195394515991,
+    "activation_per_row": 0.04594122804701328,
+    "both": 0.05204986594617367
+   },
+   "hin_Latn": {
+    "weights": 0.012293873354792595,
+    "activation": 0.05221959948539734,
+    "activation_per_row": 0.045481787994503975,
+    "both": 0.05376165360212326
+   }
+  },
+  {
+   "node": "/model/encoder/layer.11/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.014383606147021055,
+    "activation": 0.053854795172810555,
+    "activation_per_row": 0.11138847842812538,
+    "both": 0.05500390939414501
+   },
+   "hin_Deva": {
+    "weights": 0.013518826570361853,
+    "activation": 0.05468919314444065,
+    "activation_per_row": 0.09387899562716484,
+    "both": 0.05554601736366749
+   },
+   "hin_Latn": {
+    "weights": 0.016987569630146027,
+    "activation": 0.05114210769534111,
+    "activation_per_row": 0.09766783565282822,
+    "both": 0.05317438766360283
+   }
+  },
+  {
+   "node": "/model/encoder/layer.1/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.0044267692137509584,
+    "activation": 0.03726870194077492,
+    "activation_per_row": 0.03294631280004978,
+    "both": 0.037521153688430786
+   },
+   "hin_Deva": {
+    "weights": 0.003843421582132578,
+    "activation": 0.03132406808435917,
+    "activation_per_row": 0.026749861426651478,
+    "both": 0.03155711106956005
+   },
+   "hin_Latn": {
+    "weights": 0.005785060580819845,
+    "activation": 0.04949149116873741,
+    "activation_per_row": 0.039658619090914726,
+    "both": 0.049827732145786285
+   }
+  },
+  {
+   "node": "/model/encoder/layer.7/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.00608891760930419,
+    "activation": 0.039325591176748276,
+    "activation_per_row": 0.02961774170398712,
+    "both": 0.039810361340641975
+   },
+   "hin_Deva": {
+    "weights": 0.006196815520524979,
+    "activation": 0.04036954417824745,
+    "activation_per_row": 0.030105584301054478,
+    "both": 0.040827928110957146
+   },
+   "hin_Latn": {
+    "weights": 0.00717756082303822,
+    "activation": 0.04553352668881416,
+    "activation_per_row": 0.03548903949558735,
+    "both": 0.04611154831945896
+   }
+  },
+  {
+   "node": "/model/encoder/layer.8/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.0073389585595577955,
+    "activation": 0.041243335232138634,
+    "activation_per_row": 0.02987183816730976,
+    "both": 0.04185562580823898
+   },
+   "hin_Deva": {
+    "weights": 0.0073972237296402454,
+    "activation": 0.04095689579844475,
+    "activation_per_row": 0.030063210986554623,
+    "both": 0.04158199764788151
+   },
+   "hin_Latn": {
+    "weights": 0.007921678479760885,
+    "activation": 0.044141920283436775,
+    "activation_per_row": 0.033146634697914124,
+    "both": 0.04480945132672787
+   }
+  },
+  {
+   "node": "/model/encoder/layer.6/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.005553015973418951,
+    "activation": 0.037594130262732506,
+    "activation_per_row": 0.036938225850462914,
+    "both": 0.03800290822982788
+   },
+   "hin_Deva": {
+    "weights": 0.005724766291677952,
+    "activation": 0.03813893534243107,
+    "activation_per_row": 0.03667351230978966,
+    "both": 0.03854755684733391
+   },
+   "hin_Latn": {
+    "weights": 0.006578861270099878,
+    "activation": 0.042931344360113144,
+    "activation_per_row": 0.04138735495507717,
+    "both": 0.043422676622867584
+   }
+  },
+  {
+   "node": "/model/encoder/layer.0/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.006576587213203311,
+    "activation": 0.03965457156300545,
+    "activation_per_row": 0.01406835112720728,
+    "both": 0.04014928266406059
+   },
+   "hin_Deva": {
+    "weights": 0.007101812632754445,
+    "activation": 0.037391798570752144,
+    "activation_per_row": 0.013969619292765856,
+    "both": 0.038096172735095024
+   },
+   "hin_Latn": {
+    "weights": 0.007502131629735231,
+    "activation": 0.042282046750187874,
+    "activation_per_row": 0.013462492264807224,
+    "both": 0.04294678010046482
+   }
+  },
+  {
+   "node": "/model/encoder/layer.8/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.010073049459606409,
+    "activation": 0.03806517831981182,
+    "activation_per_row": 0.047328220680356026,
+    "both": 0.03944835811853409
+   },
+   "hin_Deva": {
+    "weights": 0.010274922009557486,
+    "activation": 0.0383640993386507,
+    "activation_per_row": 0.04808296449482441,
+    "both": 0.03968512453138828
+   },
+   "hin_Latn": {
+    "weights": 0.010944615583866835,
+    "activation": 0.040079884231090546,
+    "activation_per_row": 0.05300906114280224,
+    "both": 0.04156677797436714
+   }
+  },
+  {
+   "node": "/model/encoder/layer.7/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.010281518567353487,
+    "activation": 0.03481998108327389,
+    "activation_per_row": 0.04708482883870602,
+    "both": 0.03627575747668743
+   },
+   "hin_Deva": {
+    "weights": 0.01040772208943963,
+    "activation": 0.03437108173966408,
+    "activation_per_row": 0.04858526028692722,
+    "both": 0.03598351776599884
+   },
+   "hin_Latn": {
+    "weights": 0.010947712697088718,
+    "activation": 0.03597097843885422,
+    "activation_per_row": 0.05217611417174339,
+    "both": 0.037550799548625946
+   }
+  },
+  {
+   "node": "/model/encoder/layer.8/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.009288972243666649,
+    "activation": 0.032994337379932404,
+    "activation_per_row": 0.041134025901556015,
+    "both": 0.03428510203957558
+   },
+   "hin_Deva": {
+    "weights": 0.009230425115674734,
+    "activation": 0.032955218106508255,
+    "activation_per_row": 0.04200299642980099,
+    "both": 0.03421458229422569
+   },
+   "hin_Latn": {
+    "weights": 0.00974740320816636,
+    "activation": 0.03380082547664642,
+    "activation_per_row": 0.044763607904314995,
+    "both": 0.03512921929359436
+   }
+  },
+  {
+   "node": "/model/encoder/layer.0/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.0041858593467622995,
+    "activation": 0.028385105542838573,
+    "activation_per_row": 0.016528824344277382,
+    "both": 0.028687626123428345
+   },
+   "hin_Deva": {
+    "weights": 0.0035308034857735038,
+    "activation": 0.02441274467855692,
+    "activation_per_row": 0.012896515894681215,
+    "both": 0.024673400446772575
+   },
+   "hin_Latn": {
+    "weights": 0.004843938164412975,
+    "activation": 0.034279968589544296,
+    "activation_per_row": 0.01853225566446781,
+    "both": 0.03463565371930599
+   }
+  },
+  {
+   "node": "/model/encoder/layer.7/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.011561795603483915,
+    "activation": 0.0303821824491024,
+    "activation_per_row": 0.04167773202061653,
+    "both": 0.03249875642359257
+   },
+   "hin_Deva": {
+    "weights": 0.011453971732407808,
+    "activation": 0.02964774053543806,
+    "activation_per_row": 0.04257746785879135,
+    "both": 0.031805675476789474
+   },
+   "hin_Latn": {
+    "weights": 0.011598647572100163,
+    "activation": 0.030499874614179134,
+    "activation_per_row": 0.044796328991651535,
+    "both": 0.03272399865090847
+   }
+  },
+  {
+   "node": "/model/encoder/layer.0/attention/self/value/MatMul",
+   "eng_Latn": {
+    "weights": 0.010050280950963497,
+    "activation": 0.0321324672549963,
+    "activation_per_row": 0.017034257762134075,
+    "both": 0.03362675942480564
+   },
+   "hin_Deva": {
+    "weights": 0.009611770510673523,
+    "activation": 0.02715649362653494,
+    "activation_per_row": 0.014155833050608635,
+    "both": 0.028718484565615654
+   },
+   "hin_Latn": {
+    "weights": 0.009658319875597954,
+    "activation": 0.029903807677328587,
+    "activation_per_row": 0.014821982942521572,
+    "both": 0.031376682221889496
+   }
+  },
+  {
+   "node": "/model/encoder/layer.10/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.00620292779058218,
+    "activation": 0.02876066230237484,
+    "activation_per_row": 0.03483610041439533,
+    "both": 0.029416109435260296
+   },
+   "hin_Deva": {
+    "weights": 0.0062326237093657255,
+    "activation": 0.029147683642804623,
+    "activation_per_row": 0.03541044890880585,
+    "both": 0.029817909933626652
+   },
+   "hin_Latn": {
+    "weights": 0.006373266922309995,
+    "activation": 0.029819298535585403,
+    "activation_per_row": 0.03526044264435768,
+    "both": 0.03048961516469717
+   }
+  },
+  {
+   "node": "/model/encoder/layer.6/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.0028837743448093534,
+    "activation": 0.026381799019873142,
+    "activation_per_row": 0.023122125305235386,
+    "both": 0.026433578692376614
+   },
+   "hin_Deva": {
+    "weights": 0.0028444784693419933,
+    "activation": 0.028554046526551247,
+    "activation_per_row": 0.02225075289607048,
+    "both": 0.028736785985529423
+   },
+   "hin_Latn": {
+    "weights": 0.002830337849445641,
+    "activation": 0.02962033823132515,
+    "activation_per_row": 0.02174909971654415,
+    "both": 0.029586768709123135
+   }
+  },
+  {
+   "node": "/model/encoder/layer.1/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.009073282591998577,
+    "activation": 0.02528651710599661,
+    "activation_per_row": 0.0175801832228899,
+    "both": 0.026897224597632885
+   },
+   "hin_Deva": {
+    "weights": 0.008892653975635767,
+    "activation": 0.024600456468760967,
+    "activation_per_row": 0.017782196402549744,
+    "both": 0.026125832460820675
+   },
+   "hin_Latn": {
+    "weights": 0.009159920737147331,
+    "activation": 0.027488218620419502,
+    "activation_per_row": 0.019288896583020687,
+    "both": 0.02898385003209114
+   }
+  },
+  {
+   "node": "/model/encoder/layer.10/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.005944402422755957,
+    "activation": 0.028408939950168133,
+    "activation_per_row": 0.03681868501007557,
+    "both": 0.029030081816017628
+   },
+   "hin_Deva": {
+    "weights": 0.005840224679559469,
+    "activation": 0.02776333037763834,
+    "activation_per_row": 0.035794736817479134,
+    "both": 0.028336795046925545
+   },
+   "hin_Latn": {
+    "weights": 0.005863277241587639,
+    "activation": 0.028172891587018967,
+    "activation_per_row": 0.03559739328920841,
+    "both": 0.028789443895220757
+   }
+  },
+  {
+   "node": "/model/encoder/layer.0/attention/self/query/MatMul",
+   "eng_Latn": {
+    "weights": 0.008603319060057402,
+    "activation": 0.028140571899712086,
+    "activation_per_row": 0.014370675664395094,
+    "both": 0.029456252232193947
+   },
+   "hin_Deva": {
+    "weights": 0.0084882783703506,
+    "activation": 0.02427859418094158,
+    "activation_per_row": 0.01219555689021945,
+    "both": 0.025754417292773724
+   },
+   "hin_Latn": {
+    "weights": 0.008620371110737324,
+    "activation": 0.027286311611533165,
+    "activation_per_row": 0.012905613984912634,
+    "both": 0.028627929277718067
+   }
+  },
+  {
+   "node": "/model/encoder/layer.0/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.006509261671453714,
+    "activation": 0.024499645456671715,
+    "activation_per_row": 0.01313620712608099,
+    "both": 0.025372173637151718
+   },
+   "hin_Deva": {
+    "weights": 0.006708007073029876,
+    "activation": 0.022048551589250565,
+    "activation_per_row": 0.011485404334962368,
+    "both": 0.023078913800418377
+   },
+   "hin_Latn": {
+    "weights": 0.006709191482514143,
+    "activation": 0.024480365216732025,
+    "activation_per_row": 0.012153362855315208,
+    "both": 0.02535385824739933
+   }
+  },
+  {
+   "node": "/model/encoder/layer.3/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.008011485915631056,
+    "activation": 0.01960574835538864,
+    "activation_per_row": 0.01317191869020462,
+    "both": 0.021245459094643593
+   },
+   "hin_Deva": {
+    "weights": 0.008542184252291918,
+    "activation": 0.020510779693722725,
+    "activation_per_row": 0.013826984912157059,
+    "both": 0.022307037375867367
+   },
+   "hin_Latn": {
+    "weights": 0.008959192782640457,
+    "activation": 0.02337233815342188,
+    "activation_per_row": 0.014808537904173136,
+    "both": 0.02509666234254837
+   }
+  },
+  {
+   "node": "/model/encoder/layer.2/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.00825530057772994,
+    "activation": 0.021619334816932678,
+    "activation_per_row": 0.01431045075878501,
+    "both": 0.023158013820648193
+   },
+   "hin_Deva": {
+    "weights": 0.008538390975445509,
+    "activation": 0.01925973128527403,
+    "activation_per_row": 0.013770559336990118,
+    "both": 0.02106949035078287
+   },
+   "hin_Latn": {
+    "weights": 0.008940669242292643,
+    "activation": 0.022843901067972183,
+    "activation_per_row": 0.015386495273560286,
+    "both": 0.024467002600431442
+   }
+  },
+  {
+   "node": "/model/encoder/layer.4/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.007605579914525151,
+    "activation": 0.020283319987356663,
+    "activation_per_row": 0.012272185645997524,
+    "both": 0.02171709854155779
+   },
+   "hin_Deva": {
+    "weights": 0.008075011428445578,
+    "activation": 0.021820077672600746,
+    "activation_per_row": 0.013299045152962208,
+    "both": 0.02332310378551483
+   },
+   "hin_Latn": {
+    "weights": 0.008259230758994818,
+    "activation": 0.021808006800711155,
+    "activation_per_row": 0.014864933677017689,
+    "both": 0.023313570767641068
+   }
+  },
+  {
+   "node": "/model/encoder/layer.5/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.007726276991888881,
+    "activation": 0.0167114632204175,
+    "activation_per_row": 0.011380534619092941,
+    "both": 0.018385562114417553
+   },
+   "hin_Deva": {
+    "weights": 0.007953476160764694,
+    "activation": 0.0170498788356781,
+    "activation_per_row": 0.011684882454574108,
+    "both": 0.018821720965206623
+   },
+   "hin_Latn": {
+    "weights": 0.008187926840037107,
+    "activation": 0.02012503519654274,
+    "activation_per_row": 0.013971718028187752,
+    "both": 0.021755964495241642
+   }
+  },
+  {
+   "node": "/model/encoder/layer.6/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.00698439497500658,
+    "activation": 0.014719740953296423,
+    "activation_per_row": 0.011005680076777935,
+    "both": 0.016339369118213654
+   },
+   "hin_Deva": {
+    "weights": 0.007504250621423125,
+    "activation": 0.017690639942884445,
+    "activation_per_row": 0.012625303585082293,
+    "both": 0.01918643433600664
+   },
+   "hin_Latn": {
+    "weights": 0.007807796820998192,
+    "activation": 0.017826711758971214,
+    "activation_per_row": 0.014244099613279104,
+    "both": 0.019395356066524982
+   }
+  },
+  {
+   "node": "/model/encoder/layer.7/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.005979897920042276,
+    "activation": 0.015302557963877916,
+    "activation_per_row": 0.00893240887671709,
+    "both": 0.016522604040801525
+   },
+   "hin_Deva": {
+    "weights": 0.006448288913816214,
+    "activation": 0.016658393666148186,
+    "activation_per_row": 0.009579946286976337,
+    "both": 0.017769893631339073
+   },
+   "hin_Latn": {
+    "weights": 0.005779864266514778,
+    "activation": 0.01826629787683487,
+    "activation_per_row": 0.008583663031458855,
+    "both": 0.019098778255283833
+   }
+  },
+  {
+   "node": "/model/encoder/layer.8/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.006552976090461016,
+    "activation": 0.01472127391025424,
+    "activation_per_row": 0.01067617442458868,
+    "both": 0.016065343283116817
+   },
+   "hin_Deva": {
+    "weights": 0.006153961643576622,
+    "activation": 0.015676268376410007,
+    "activation_per_row": 0.01099163107573986,
+    "both": 0.016939043067395687
+   },
+   "hin_Latn": {
+    "weights": 0.006396677810698748,
+    "activation": 0.014705235604196787,
+    "activation_per_row": 0.011069291271269321,
+    "both": 0.015963956713676453
+   }
+  },
+  {
+   "node": "/model/encoder/layer.9/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.007991211954504251,
+    "activation": 0.01335582509636879,
+    "activation_per_row": 0.01043013297021389,
+    "both": 0.015584110282361507
+   },
+   "hin_Deva": {
+    "weights": 0.008368283975869417,
+    "activation": 0.015072885435074568,
+    "activation_per_row": 0.011052590794861317,
+    "both": 0.017060749232769012
+   },
+   "hin_Latn": {
+    "weights": 0.008132982067763805,
+    "activation": 0.013440155424177647,
+    "activation_per_row": 0.010147920344024897,
+    "both": 0.015742791816592216
+   }
+  },
+  {
+   "node": "/model/encoder/layer.10/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.008412716444581747,
+    "activation": 0.013080701231956482,
+    "activation_per_row": 0.009618920274078846,
+    "both": 0.015578936319798231
+   },
+   "hin_Deva": {
+    "weights": 0.008250361308455467,
+    "activation": 0.012672018725425005,
+    "activation_per_row": 0.009271552786231041,
+    "both": 0.015334255527704954
+   },
+   "hin_Latn": {
+    "weights": 0.008125500287860632,
+    "activation": 0.012194903567433357,
+    "activation_per_row": 0.008758919313549995,
+    "both": 0.014831578359007835
+   }
+  },
+  {
+   "node": "/model/encoder/layer.11/intermediate/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.0034064127830788493,
+    "activation": 0.012982001528143883,
+    "activation_per_row": 0.017136079259216785,
+    "both": 0.013420923613011837
+   },
+   "hin_Deva": {
+    "weights": 0.0033552361419424415,
+    "activation": 0.012683721724897623,
+    "activation_per_row": 0.0169356819242239,
+    "both": 0.013122047763317823
+   },
+   "hin_Latn": {
+    "weights": 0.0033308081328868866,
+    "activation": 0.01254348549991846,
+    "activation_per_row": 0.016852415166795254,
+    "both": 0.012970208190381527
+   }
+  },
+  {
+   "node": "/model/encoder/layer.11/attention/output/dense/MatMul",
+   "eng_Latn": {
+    "weights": 0.007369897793978453,
+    "activation": 0.008434160146862268,
+    "activation_per_row": 0.007717030355706811,
+    "both": 0.011077032890170813
+   },
+   "hin_Deva": {
+    "weights": 0.007394020911306143,
+    "activation": 0.008131663780659437,
+    "activation_per_row": 0.007467619143426418,
+    "both": 0.011143858544528484
+   },
+   "hin_Latn": {
+    "weights": 0.008459702134132385,
+    "activation": 0.009242330212146044,
+    "activation_per_row": 0.008539035450667143,
+    "both": 0.012415958102792501
+   }
+  },
+  {
+   "node": "/model/encoder/layer.11/attention/self/key/MatMul",
+   "eng_Latn": {
+    "weights": 0.001807801250834018,
+    "activation": 0.008998526260256767,
+    "activation_per_row": 0.013533806893974543,
+    "both": 0.009177113883197308
+   },
+   "hin_Deva": {
+    "weights": 0.001803991210181266,
+    "activation": 0.009005468338727951,
+    "activation_per_row": 0.013589977752417326,
+    "both": 0.009182305075228214
+   },
+   "hin_Latn": {
+    "weights": 0.0018296379712410271,
+    "activation": 0.009063911158591509,
+    "activation_per_row": 0.013536750338971615,
+    "both": 0.009253060445189476
+   }
+  }
+ ]
+}

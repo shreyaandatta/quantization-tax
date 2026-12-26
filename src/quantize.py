@@ -24,6 +24,8 @@ MODELS = {
                "prefix": False, "max_tokens": 128},
 }
 VARIANTS = ("fp32", "dyn8", "dyn8pc", "mm8", "tab4", "ship")
+# Phase 4: at most 3 fixes for e5-base dyn8pc, described in results/phase4_plan.json (written by src/fix.py)
+FIXES = {"e5-base": ("skip12", "skip24", "block32")}
 # (operator, bits, block size), from dec2026/scripts/export_onnx.py
 TABLE, LAYERS = ("Gather", 4, 32), ("MatMul", 8, 128)
 QUANT_OPS = ("MatMulInteger", "MatMulNBits", "GatherBlockQuantized", "DynamicQuantizeLinear", "DequantizeLinear")
@@ -43,6 +45,15 @@ def nbits(before, after, step):
     q.model.save_model_to_file(str(after))
 
 
+def worst_layers(variant):
+    """Layers to leave at full precision, from the error probe in src/diagnose.py (no retrieval scores)."""
+    nodes = [x["node"] for x in json.loads((ROOT / "results/diagnosis.json").read_text())["layers_worst_first"]]
+    if variant == "skip12":
+        return nodes[:12]
+    return sorted(n for n in nodes if n.endswith(("/attention/self/value/MatMul", "/output/dense/MatMul"))
+                  and "/attention/output/" not in n)
+
+
 def build(model, variant, out):
     """Write model.onnx and tokenizer.json into the empty folder out."""
     if variant == "fp32":
@@ -52,6 +63,16 @@ def build(model, variant, out):
     if variant in ("dyn8", "dyn8pc"):
         from onnxruntime.quantization import QuantType, quantize_dynamic
         quantize_dynamic(full, target, per_channel=variant == "dyn8pc", weight_type=QuantType.QInt8)
+    elif variant in ("skip12", "skip24"):  # dyn8pc without the worst layers
+        from onnxruntime.quantization import QuantType, quantize_dynamic
+        skip = worst_layers(variant)
+        assert len(skip) == int(variant[4:])
+        quantize_dynamic(full, target, per_channel=True, weight_type=QuantType.QInt8, nodes_to_exclude=skip)
+    elif variant == "block32":  # dyn8pc's token table, layers as in mm8 but in blocks of 32
+        from onnxruntime.quantization import QuantType, quantize_dynamic
+        nbits(full, out / "partly.onnx", ("MatMul", 8, 32))
+        quantize_dynamic(out / "partly.onnx", target, ["Gather"], per_channel=True, weight_type=QuantType.QInt8)
+        (out / "partly.onnx").unlink()
     elif variant == "mm8":
         nbits(full, target, LAYERS)
     elif variant == "tab4":

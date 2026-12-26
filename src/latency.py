@@ -1,7 +1,7 @@
 """Median time to embed one question. A separate step: close other apps and plug in the Mac first.
 
-HF_HUB_OFFLINE=1 .venv/bin/python src/latency.py
-Needs the folders built by src/run_all.py. Writes results/latency.json. Times tokenizing and the model
+HF_HUB_OFFLINE=1 .venv/bin/python src/latency.py           (--list: only show what would be timed)
+Covers every variant and the Phase 4 fixes. Needs the folders built by src/run_all.py and src/fix.py. Writes results/latency.json. Times tokenizing and the model
 for 50 test support questions in each of 3 forms, 3 rounds, after a warm-up. One session at a time.
 """
 
@@ -10,13 +10,14 @@ import json
 import os
 import random
 import statistics
+import sys
 import time
 
 import numpy as np
 import onnxruntime
 from tokenizers import Tokenizer
 
-from quantize import MODELS, ROOT, VARIANTS, folder
+from quantize import FIXES, MODELS, ROOT, VARIANTS, folder
 from run_all import model_lock
 
 LANGS, ROUNDS, PER_LANG = ("english", "devanagari", "hinglish"), 3, 50
@@ -53,6 +54,11 @@ def measure(model, variant, rows):
 
 
 if __name__ == "__main__":
+    plan = {m: (*VARIANTS, *FIXES.get(m, ())) for m in MODELS}
+    if "--list" in sys.argv:
+        for m, variants in plan.items():
+            print(m, {v: "ready" if (folder(m, v) / "model.onnx").exists() else "NOT BUILT" for v in variants})
+        sys.exit()
     test = set(json.loads((ROOT / "data/splits.json").read_text())["support"]["test"])
     with (ROOT / "data/support_parallel.csv").open(encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if int(r["passage_id"]) in test]
@@ -60,7 +66,7 @@ if __name__ == "__main__":
     out = {}
     for m in MODELS:
         with model_lock():
-            for v in VARIANTS:
+            for v in plan[m]:
                 if not (folder(m, v) / "model.onnx").exists():
                     print(f"{m} {v}: not built, skipped")
                     continue
