@@ -13,7 +13,7 @@
 ## Phase 2 (drafted, waiting for the user's check)
 - Done: downloads approved and made (`datasets` 5.2.0, Belebele, e5-small and MiniLM in `models/`); `src/data.py`, `data/splits.json`, `data/to_translate.csv`, `data/support_parallel.csv` (200 drafted rows, `checked` empty).
 - Key: Belebele 900 questions, 488 passages (dev 446 / test 454 questions); support dev 100 / test 100. Load Belebele only through `load_belebele()` (rows are not aligned by index).
-- Next: user does BUILD-YOU.md step 3. Then confirm every row is `checked=yes` or removed (hinglish unchanged), and start Phase 3.
+- Next: user does BUILD-YOU.md step 3 in the review page (`src/review.py`, launch config "review", http://localhost:8765; noted rows first). Then confirm every row is `checked=yes` or removed (hinglish unchanged), and start Phase 3.
 
 ## Notes for later
 - Devanagari drafts are word for word the Hinglish in Devanagari script, so those two differ only in script.
