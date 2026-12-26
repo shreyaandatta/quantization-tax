@@ -51,7 +51,7 @@ def score(vectors, s):
     return out
 
 
-def encode_onnx(folder, inputs):
+def encode_onnx(folder, inputs, max_tokens=MAX_TOKENS):
     """One text at a time: int8 scales are per batch, so batching would change the vectors."""
     import onnxruntime
     from tokenizers import Tokenizer
@@ -67,8 +67,8 @@ def encode_onnx(folder, inputs):
     vectors = []
     for text in inputs:
         ids = tokenizer.encode(text).ids
-        if len(ids) > MAX_TOKENS:
-            ids = [*ids[: MAX_TOKENS - 1], ids[-1]]
+        if len(ids) > max_tokens:
+            ids = [*ids[: max_tokens - 1], ids[-1]]
         row = np.array([ids], dtype=np.int64)
         vectors.append(session.run(None, {"input_ids": row, "attention_mask": np.ones_like(row)})[0][0])
     return np.stack(vectors)
