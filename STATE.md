@@ -10,10 +10,10 @@
 - Key: shipped recall@6 90.7% Hinglish / 93.5% English (matches). Recall@1 fp32 53.3 / 64.0, shipped 51.0 / 63.0: loss 2.3 / 1.0 points (not 3).
 - Next: Phase 2, after the user approves downloads (BUILD-YOU.md step 2).
 
-## Phase 2 (drafted, waiting for the user's check)
+## Phase 2 (done)
 - Done: downloads approved and made (`datasets` 5.2.0, Belebele, e5-small and MiniLM in `models/`); `src/data.py`, `data/splits.json`, `data/to_translate.csv`, `data/support_parallel.csv` (200 drafted rows, `checked` empty).
 - Key: Belebele 900 questions, 488 passages (dev 446 / test 454 questions); support dev 100 / test 100. Load Belebele only through `load_belebele()` (rows are not aligned by index).
-- Next: user has checked 100 rows (6 deleted, 3 edited); asked to check 49 more test rows (positions 101-149 in `src/review.py`, launch config "review"). Then remove unchecked rows (dev), confirm the rest are `checked=yes`, start Phase 3.
+- Result: hand check done; `data/support_parallel.csv` has 152 rows, all `checked=yes` by the user (test 97 questions on 50 passages, dev 55 on 29); unchecked dev rows removed. Next: Phase 3.
 
 ## Notes for later
 - Devanagari drafts are word for word the Hinglish in Devanagari script, so those two differ only in script.
