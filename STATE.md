@@ -15,6 +15,11 @@
 - Key: Belebele 900 questions, 488 passages (dev 446 / test 454 questions); support dev 100 / test 100. Load Belebele only through `load_belebele()` (rows are not aligned by index).
 - Result: hand check done; `data/support_parallel.csv` has 152 rows, all `checked=yes` by the user (test 97 questions on 50 passages, dev 55 on 29); unchecked dev rows removed. Next: Phase 3.
 
+## Phase 3 (done)
+- Done: `src/quantize.py`, `run_all.py`, `stats.py`, `check_ship.py`; 24/24 model-variant results, fp32 matches PyTorch for all 4; rebuilt `ship` is byte-identical to the shipped SupportPilot model.
+- Key: fine-tuned `ship` shows no recall@1 tax on any set. Phase 4 trigger passed (2 of 40 cells, both e5-base plain dynamic int8 on Roman Hindi); cell to fix: e5-base `dyn8pc`, +6.7 points on dev, +4.8 on test.
+- Next: Phase 4 (accuracy and size), then run `src/latency.py` once with other apps closed (needs the user).
+
 ## Notes for later
 - Devanagari drafts are word for word the Hinglish in Devanagari script, so those two differ only in script.
 - `p041-h0` and `p098-h0` are the same question for two different passages (from the SupportPilot data).

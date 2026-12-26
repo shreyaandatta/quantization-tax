@@ -1,0 +1,342 @@
+{
+ "e5-base": {
+  "fp32": {
+   "model_mb": 1110.015006,
+   "float_weight_ops": {
+    "Gather": 3,
+    "MatMul": 72
+   },
+   "quant_ops": {},
+   "dynamic_scales": {}
+  },
+  "dyn8": {
+   "model_mb": 278.195927,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "DequantizeLinear": 3,
+    "DynamicQuantizeLinear": 48,
+    "MatMulInteger": 72
+   },
+   "dynamic_scales": {
+    "one per weight": 75
+   },
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  },
+  "dyn8pc": {
+   "model_mb": 278.611007,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "DequantizeLinear": 3,
+    "DynamicQuantizeLinear": 48,
+    "MatMulInteger": 72
+   },
+   "dynamic_scales": {
+    "one per weight": 3,
+    "per channel": 72
+   },
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  },
+  "mm8": {
+   "model_mb": 857.877841,
+   "float_weight_ops": {
+    "Gather": 3
+   },
+   "quant_ops": {
+    "MatMulNBits": 72
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 0,
+    "MatMul": 72
+   }
+  },
+  "tab4": {
+   "model_mb": 460.675608,
+   "float_weight_ops": {
+    "MatMul": 72
+   },
+   "quant_ops": {
+    "GatherBlockQuantized": 3
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 0
+   }
+  },
+  "ship": {
+   "model_mb": 208.538423,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "GatherBlockQuantized": 3,
+    "MatMulNBits": 72
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  }
+ },
+ "e5-supportpilot": {
+  "fp32": {
+   "model_mb": 1110.015006,
+   "float_weight_ops": {
+    "Gather": 3,
+    "MatMul": 72
+   },
+   "quant_ops": {},
+   "dynamic_scales": {}
+  },
+  "dyn8": {
+   "model_mb": 278.195927,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "DequantizeLinear": 3,
+    "DynamicQuantizeLinear": 48,
+    "MatMulInteger": 72
+   },
+   "dynamic_scales": {
+    "one per weight": 75
+   },
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  },
+  "dyn8pc": {
+   "model_mb": 278.611007,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "DequantizeLinear": 3,
+    "DynamicQuantizeLinear": 48,
+    "MatMulInteger": 72
+   },
+   "dynamic_scales": {
+    "one per weight": 3,
+    "per channel": 72
+   },
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  },
+  "mm8": {
+   "model_mb": 857.877841,
+   "float_weight_ops": {
+    "Gather": 3
+   },
+   "quant_ops": {
+    "MatMulNBits": 72
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 0,
+    "MatMul": 72
+   }
+  },
+  "tab4": {
+   "model_mb": 460.675608,
+   "float_weight_ops": {
+    "MatMul": 72
+   },
+   "quant_ops": {
+    "GatherBlockQuantized": 3
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 0
+   }
+  },
+  "ship": {
+   "model_mb": 208.538423,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "GatherBlockQuantized": 3,
+    "MatMulNBits": 72
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  }
+ },
+ "e5-small": {
+  "fp32": {
+   "model_mb": 470.230246,
+   "float_weight_ops": {
+    "Gather": 3,
+    "MatMul": 72
+   },
+   "quant_ops": {},
+   "dynamic_scales": {}
+  },
+  "dyn8": {
+   "model_mb": 118.070445,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "DequantizeLinear": 3,
+    "DynamicQuantizeLinear": 48,
+    "MatMulInteger": 72
+   },
+   "dynamic_scales": {
+    "one per weight": 75
+   },
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  },
+  "dyn8pc": {
+   "model_mb": 118.278165,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "DequantizeLinear": 3,
+    "DynamicQuantizeLinear": 48,
+    "MatMulInteger": 72
+   },
+   "dynamic_scales": {
+    "one per weight": 3,
+    "per channel": 72
+   },
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  },
+  "mm8": {
+   "model_mb": 407.205353,
+   "float_weight_ops": {
+    "Gather": 3
+   },
+   "quant_ops": {
+    "MatMulNBits": 72
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 0,
+    "MatMul": 72
+   }
+  },
+  "tab4": {
+   "model_mb": 145.516815,
+   "float_weight_ops": {
+    "MatMul": 72
+   },
+   "quant_ops": {
+    "GatherBlockQuantized": 3
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 0
+   }
+  },
+  "ship": {
+   "model_mb": 82.491903,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "GatherBlockQuantized": 3,
+    "MatMulNBits": 72
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  }
+ },
+ "minilm": {
+  "fp32": {
+   "model_mb": 470.230246,
+   "float_weight_ops": {
+    "Gather": 3,
+    "MatMul": 72
+   },
+   "quant_ops": {},
+   "dynamic_scales": {}
+  },
+  "dyn8": {
+   "model_mb": 118.070445,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "DequantizeLinear": 3,
+    "DynamicQuantizeLinear": 48,
+    "MatMulInteger": 72
+   },
+   "dynamic_scales": {
+    "one per weight": 75
+   },
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  },
+  "dyn8pc": {
+   "model_mb": 118.278165,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "DequantizeLinear": 3,
+    "DynamicQuantizeLinear": 48,
+    "MatMulInteger": 72
+   },
+   "dynamic_scales": {
+    "one per weight": 3,
+    "per channel": 72
+   },
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  },
+  "mm8": {
+   "model_mb": 407.205353,
+   "float_weight_ops": {
+    "Gather": 3
+   },
+   "quant_ops": {
+    "MatMulNBits": 72
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 0,
+    "MatMul": 72
+   }
+  },
+  "tab4": {
+   "model_mb": 145.516815,
+   "float_weight_ops": {
+    "MatMul": 72
+   },
+   "quant_ops": {
+    "GatherBlockQuantized": 3
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 0
+   }
+  },
+  "ship": {
+   "model_mb": 82.491903,
+   "float_weight_ops": {},
+   "quant_ops": {
+    "GatherBlockQuantized": 3,
+    "MatMulNBits": 72
+   },
+   "dynamic_scales": {},
+   "quantized": {
+    "Gather": 3,
+    "MatMul": 72
+   }
+  }
+ }
+}

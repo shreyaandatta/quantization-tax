@@ -1,0 +1,48 @@
+{
+ "n_texts": 600,
+ "cosine": {
+  "mean": 1.0,
+  "min": 0.9999986886978149
+ },
+ "largest_vector_difference": 0.0,
+ "files": {
+  "ours": {
+   "bytes": 208538423,
+   "sha256": "12ff251fbf2e0e7bc6734cb82a627289c9a408faa755de78408956cc060f3e06"
+  },
+  "shipped": {
+   "bytes": 208538423,
+   "sha256": "12ff251fbf2e0e7bc6734cb82a627289c9a408faa755de78408956cc060f3e06"
+  }
+ },
+ "scores": {
+  "ours": {
+   "hinglish": {
+    "n": 300,
+    "recall@1": 0.51,
+    "recall@6": 0.9066666666666666,
+    "mrr": 0.6741370272809605
+   },
+   "english": {
+    "n": 200,
+    "recall@1": 0.63,
+    "recall@6": 0.935,
+    "mrr": 0.7625016670511152
+   }
+  },
+  "shipped": {
+   "hinglish": {
+    "n": 300,
+    "recall@1": 0.51,
+    "recall@6": 0.9066666666666666,
+    "mrr": 0.6741370272809605
+   },
+   "english": {
+    "n": 200,
+    "recall@1": 0.63,
+    "recall@6": 0.935,
+    "mrr": 0.7625016670511152
+   }
+  }
+ }
+}
