@@ -10,7 +10,13 @@
 - Key: shipped recall@6 90.7% Hinglish / 93.5% English (matches). Recall@1 fp32 53.3 / 64.0, shipped 51.0 / 63.0: loss 2.3 / 1.0 points (not 3).
 - Next: Phase 2, after the user approves downloads (BUILD-YOU.md step 2).
 
+## Phase 2 (drafted, waiting for the user's check)
+- Done: downloads approved and made (`datasets` 5.2.0, Belebele, e5-small and MiniLM in `models/`); `src/data.py`, `data/splits.json`, `data/to_translate.csv`, `data/support_parallel.csv` (200 drafted rows, `checked` empty).
+- Key: Belebele 900 questions, 488 passages (dev 446 / test 454 questions); support dev 100 / test 100. Load Belebele only through `load_belebele()` (rows are not aligned by index).
+- Next: user does BUILD-YOU.md step 3. Then confirm every row is `checked=yes` or removed (hinglish unchanged), and start Phase 3.
+
 ## Notes for later
-- Downloads not approved. Needed: `datasets` package, Belebele, e5-small, MiniLM. e5-base is already complete in `dec2026/models/models--intfloat--multilingual-e5-base/snapshots/` (load by path, do not download).
+- Devanagari drafts are word for word the Hinglish in Devanagari script, so those two differ only in script.
+- `p041-h0` and `p098-h0` are the same question for two different passages (from the SupportPilot data).
 - Close Blender, Chrome and other heavy apps before latency tests (the Mac was swapping in Phase 1).
-- Before publishing: `src/evaluate.py` and `src/reproduce.py` hold absolute paths with the username; `BUILD*.md` and `.claude/` are deliberately not committed.
+- Before publishing: `BUILD*.md` and `.claude/` are deliberately not committed.

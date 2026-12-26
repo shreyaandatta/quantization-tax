@@ -2,3 +2,4 @@ models/
 .venv/
 logs/
 __pycache__/
+data/raw/

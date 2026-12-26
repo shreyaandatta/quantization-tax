@@ -12,7 +12,7 @@ from pathlib import Path
 from evaluate import encode_onnx, encode_torch, load_eval, score, texts
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = Path("/Users/shreyaandatta/Claude/Projects/dec2026/models")
+SOURCE = ROOT.parent / "dec2026/models"
 EXPECTED, TOLERANCE = {"hinglish": 0.907, "english": 0.935}, 0.005
 
 s = load_eval()

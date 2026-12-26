@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-DATA = Path("/Users/shreyaandatta/Claude/Projects/dec2026/training/data.jsonl")
+DATA = Path(__file__).resolve().parents[2] / "dec2026/training/data.jsonl"
 MAX_TOKENS = 512
 
 
