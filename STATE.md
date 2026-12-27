@@ -28,8 +28,9 @@
 
 ## Phase 5 (local part done, nothing online)
 - Done: `site/index.html` (rebuild and number check: `.venv/bin/python src/site.py`), `README.md`; page viewed at desktop and phone width.
-- Key: 164 page numbers match `results/`. Still to choose: licence, name/link on the page. Commits already use the GitHub noreply address.
-- Next, each after a yes: GitHub repo and push, Vercel deploy of `site/`, Hugging Face upload of `support_parallel.csv` (user logs in first), LinkedIn draft.
+- Key: 164 page numbers match `results/`. Name is not on the page (not asked for). Commits already use the GitHub noreply address.
+- Published 27 Dec (approved by user): https://github.com/shreyaandatta/quantization-tax and https://quantization-tax.vercel.app (CLI: `vercel deploy --cwd site --prod --yes`). Licences: MIT code, CC BY 4.0 question set.
+- Next: Hugging Face upload of `data/support_parallel.csv` with `data/dataset_card.md` as its README (approved; user logs in first), LinkedIn draft.
 
 ## Notes for later
 - Devanagari drafts are word for word the Hinglish in Devanagari script, so those two differ only in script.

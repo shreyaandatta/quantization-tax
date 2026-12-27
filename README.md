@@ -1,5 +1,7 @@
 # The quantization tax
 
+**Results page: https://quantization-tax.vercel.app**
+
 Does int8 compression hurt Hindi search more than English? A small experiment with the e5-base embedding model and a fine-tuned copy of it.
 
 ## The question
