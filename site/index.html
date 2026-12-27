@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The quantization tax: does int8 hurt Hindi search more than English?</title>
+<meta name="description" content="A small experiment on what happens to English and Hindi search when an embedding model is compressed to int8.">
+<style>
+:root{--bg:#fbfaf7;--ink:#1d2126;--soft:#5b636d;--rule:#d9d7d0;--panel:#f2f0ea;--up:#b3401a;--down:#1f6496;--flat:#737b85}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--ink:#e7e6e2;--soft:#a3abb5;--rule:#363c44;--panel:#1e2227;--up:#f08a5d;--down:#74b3e0;--flat:#949da8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:56px 24px 72px}
+.topic{margin:0 0 12px;color:var(--soft);font-size:15px}
+h1{font-size:33px;line-height:1.24;letter-spacing:-.015em;font-weight:650;margin:0 0 24px;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:52px 0 12px}
+h3{font-size:16px;margin:28px 0 4px}
+h4{font-size:15px;font-weight:600;margin:0}
+p,ul{margin:0 0 16px}
+ul{padding-left:20px}
+li{margin-bottom:10px}
+small{font-size:13px;color:var(--soft)}
+.note{font-size:15px;color:var(--soft)}
+figure{margin:0}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin:0 0 4px;padding:0;list-style:none}
+.key li{margin:0;display:flex;align-items:center;gap:8px}
+.key i{width:22px;height:4px;border-radius:2px;background:var(--c)}
+.up{--c:var(--up)}.down{--c:var(--down)}.flat{--c:var(--flat)}
+.recipe{padding:10px 0 8px;border-top:1px solid var(--rule)}
+.line,.axis{display:grid;grid-template-columns:96px 1fr 150px;column-gap:14px;align-items:center}
+.line{min-height:26px;font-size:15px}
+.script{color:var(--soft)}
+.track{position:relative;height:26px;background:linear-gradient(var(--soft),var(--soft)) 50% 0/1px 100% no-repeat}
+.track i{position:absolute;top:11px;height:4px;border-radius:2px;background:var(--c);left:calc((var(--l) + 10)*5%);width:calc((var(--h) - var(--l))*5%)}
+.track b{position:absolute;top:7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--bg);left:calc((var(--p) + 10)*5%)}
+.val{white-space:nowrap;font-variant-numeric:tabular-nums}
+.up .val strong,.down .val strong{color:var(--c)}
+.axis{font-size:13px;color:var(--soft);border-top:1px solid var(--rule);padding-top:6px}
+.axis div{grid-column:2;display:flex;justify-content:space-between}
+figcaption{margin-top:12px}
+.axis span:nth-child(2){text-align:center}.axis span:last-child{text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:15px;color:var(--soft);padding-bottom:12px}
+th,td{padding:8px 0 8px 14px;text-align:right;vertical-align:baseline;border-bottom:1px solid var(--rule)}
+thead th{font-size:14px;line-height:1.35;vertical-align:bottom;font-weight:600}
+th:first-child{text-align:left;padding-left:0;font-weight:500}
+.group th{padding-top:22px;font-weight:650}
+@media (max-width:600px){
+ body{font-size:16px}
+ main{padding:32px 16px 48px}
+ h1{font-size:25px}
+ h2{font-size:20px;margin-top:40px}
+ .line,.axis{grid-template-columns:78px 1fr 62px;column-gap:10px}
+ .line{font-size:14px;min-height:40px}
+ .val{line-height:1.25;white-space:normal}
+ .val small{display:block;font-size:11.5px;white-space:nowrap;margin-right:-12px}
+ .axis div{font-size:12px}
+ table,tbody,caption{display:block}
+ caption{padding-bottom:0}
+ thead{display:none}
+ tbody tr{display:grid;grid-template-columns:repeat(6,1fr);padding:12px 0;border-bottom:1px solid var(--rule)}
+ th,td{border:0;padding:0;text-align:left}
+ tbody th{grid-column:1/-1;margin-bottom:4px;font-weight:600}
+ .group{border:0;padding:22px 0 0}
+ .group th{font-size:16px}
+ td{grid-column:span 2;padding-bottom:6px}
+ td:nth-of-type(n+4){grid-column:span 3}
+ td::before{content:attr(data-h);display:block;font-size:12.5px;line-height:1.35;color:var(--soft)}
+}
+</style>
+</head>
+<body>
+<main>
+<p class="topic">The quantization tax: an experiment on compressed search models, in English and Hindi</p>
+<h1>On the Belebele benchmark, plain int8 compression cost Roman-script Hindi <span data-r="tax:test/belebele/e5-base/dyn8pc/hin_Latn/recall@1/tax/points">4.8</span> points more search accuracy than English in one public model, while the fine-tuned model I shipped with a gentler recipe showed no measurable gap.</h1>
+
+<p>An <strong>embedding model</strong> turns text into a list of numbers so that a question lands near the passage that answers it. <strong>Quantization</strong> makes the model smaller by storing its internal numbers with less detail. <strong>Int8</strong> means 8 bits each, where full precision uses 32.</p>
+<p>Accuracy here means how often the right passage comes back first (recall@1). The <strong>tax</strong> is the accuracy Hindi loses to compression minus the accuracy English loses. Above zero, Hindi paid more.</p>
+
+<h2>Where the tax shows up</h2>
+<figure>
+<p>Extra accuracy lost by Hindi compared with English, in percentage points. The dot is the measured value. The bar is a <strong>95% interval</strong>, the range of values that fit the data; if it crosses zero, the data cannot say who lost more.</p>
+<ul class="key"><li class="up"><i></i>Hindi lost more</li><li class="flat"><i></i>Cannot tell</li><li class="down"><i></i>English lost more</li></ul>
+<h3>e5-base, the public model</h3>
+<div class="recipe"><h4>Plain int8, per layer</h4><div class="line flat" data-ci="tax:test/belebele/e5-base/dyn8/hin_Latn/recall@1/tax" style="--p:3.08;--l:-0.66;--h:6.83"><span class="script">Roman</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-base/dyn8/hin_Latn/recall@1/tax/points">+3.1</span></strong> <small><span data-r="tax:test/belebele/e5-base/dyn8/hin_Latn/recall@1/tax/low">−0.7</span> to <span data-r="tax:test/belebele/e5-base/dyn8/hin_Latn/recall@1/tax/high">+6.8</span></small></span></div><div class="line flat" data-ci="tax:test/belebele/e5-base/dyn8/hin_Deva/recall@1/tax" style="--p:2.64;--l:-0.66;--h:6.05"><span class="script">Devanagari</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-base/dyn8/hin_Deva/recall@1/tax/points">+2.6</span></strong> <small><span data-r="tax:test/belebele/e5-base/dyn8/hin_Deva/recall@1/tax/low">−0.7</span> to <span data-r="tax:test/belebele/e5-base/dyn8/hin_Deva/recall@1/tax/high">+6.1</span></small></span></div></div>
+<div class="recipe"><h4>Plain int8, per channel</h4><div class="line up" data-ci="tax:test/belebele/e5-base/dyn8pc/hin_Latn/recall@1/tax" style="--p:4.85;--l:1.32;--h:8.39"><span class="script">Roman</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-base/dyn8pc/hin_Latn/recall@1/tax/points">+4.8</span></strong> <small><span data-r="tax:test/belebele/e5-base/dyn8pc/hin_Latn/recall@1/tax/low">+1.3</span> to <span data-r="tax:test/belebele/e5-base/dyn8pc/hin_Latn/recall@1/tax/high">+8.4</span></small></span></div><div class="line flat" data-ci="tax:test/belebele/e5-base/dyn8pc/hin_Deva/recall@1/tax" style="--p:2.86;--l:-0.44;--h:6.19"><span class="script">Devanagari</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-base/dyn8pc/hin_Deva/recall@1/tax/points">+2.9</span></strong> <small><span data-r="tax:test/belebele/e5-base/dyn8pc/hin_Deva/recall@1/tax/low">−0.4</span> to <span data-r="tax:test/belebele/e5-base/dyn8pc/hin_Deva/recall@1/tax/high">+6.2</span></small></span></div></div>
+<div class="recipe"><h4>Shipped recipe</h4><div class="line up" data-ci="tax:test/belebele/e5-base/ship/hin_Latn/recall@1/tax" style="--p:2.86;--l:0.88;--h:4.94"><span class="script">Roman</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-base/ship/hin_Latn/recall@1/tax/points">+2.9</span></strong> <small><span data-r="tax:test/belebele/e5-base/ship/hin_Latn/recall@1/tax/low">+0.9</span> to <span data-r="tax:test/belebele/e5-base/ship/hin_Latn/recall@1/tax/high">+4.9</span></small></span></div><div class="line flat" data-ci="tax:test/belebele/e5-base/ship/hin_Deva/recall@1/tax" style="--p:1.54;--l:-0.67;--h:3.96"><span class="script">Devanagari</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-base/ship/hin_Deva/recall@1/tax/points">+1.5</span></strong> <small><span data-r="tax:test/belebele/e5-base/ship/hin_Deva/recall@1/tax/low">−0.7</span> to <span data-r="tax:test/belebele/e5-base/ship/hin_Deva/recall@1/tax/high">+4.0</span></small></span></div></div>
+<div class="recipe"><h4>Small-block fix</h4><div class="line flat" data-ci="phase4_test:variants/block32/belebele/hin_Latn/recall@1/tax" style="--p:0.44;--l:-1.11;--h:2.06"><span class="script">Roman</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="phase4_test:variants/block32/belebele/hin_Latn/recall@1/tax/points">+0.4</span></strong> <small><span data-r="phase4_test:variants/block32/belebele/hin_Latn/recall@1/tax/low">−1.1</span> to <span data-r="phase4_test:variants/block32/belebele/hin_Latn/recall@1/tax/high">+2.1</span></small></span></div><div class="line up" data-ci="phase4_test:variants/block32/belebele/hin_Deva/recall@1/tax" style="--p:1.54;--l:0.22;--h:3.06"><span class="script">Devanagari</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="phase4_test:variants/block32/belebele/hin_Deva/recall@1/tax/points">+1.5</span></strong> <small><span data-r="phase4_test:variants/block32/belebele/hin_Deva/recall@1/tax/low">+0.2</span> to <span data-r="phase4_test:variants/block32/belebele/hin_Deva/recall@1/tax/high">+3.1</span></small></span></div></div>
+
+<h3>The same model, fine-tuned for customer support</h3>
+<div class="recipe"><h4>Plain int8, per layer</h4><div class="line down" data-ci="tax:test/belebele/e5-supportpilot/dyn8/hin_Latn/recall@1/tax" style="--p:-4.41;--l:-8.15;--h:-0.67"><span class="script">Roman</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-supportpilot/dyn8/hin_Latn/recall@1/tax/points">−4.4</span></strong> <small><span data-r="tax:test/belebele/e5-supportpilot/dyn8/hin_Latn/recall@1/tax/low">−8.1</span> to <span data-r="tax:test/belebele/e5-supportpilot/dyn8/hin_Latn/recall@1/tax/high">−0.7</span></small></span></div><div class="line flat" data-ci="tax:test/belebele/e5-supportpilot/dyn8/hin_Deva/recall@1/tax" style="--p:1.10;--l:-2.23;--h:4.59"><span class="script">Devanagari</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-supportpilot/dyn8/hin_Deva/recall@1/tax/points">+1.1</span></strong> <small><span data-r="tax:test/belebele/e5-supportpilot/dyn8/hin_Deva/recall@1/tax/low">−2.2</span> to <span data-r="tax:test/belebele/e5-supportpilot/dyn8/hin_Deva/recall@1/tax/high">+4.6</span></small></span></div></div>
+<div class="recipe"><h4>Plain int8, per channel</h4><div class="line flat" data-ci="tax:test/belebele/e5-supportpilot/dyn8pc/hin_Latn/recall@1/tax" style="--p:-2.64;--l:-5.54;--h:0.22"><span class="script">Roman</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-supportpilot/dyn8pc/hin_Latn/recall@1/tax/points">−2.6</span></strong> <small><span data-r="tax:test/belebele/e5-supportpilot/dyn8pc/hin_Latn/recall@1/tax/low">−5.5</span> to <span data-r="tax:test/belebele/e5-supportpilot/dyn8pc/hin_Latn/recall@1/tax/high">+0.2</span></small></span></div><div class="line flat" data-ci="tax:test/belebele/e5-supportpilot/dyn8pc/hin_Deva/recall@1/tax" style="--p:-0.44;--l:-3.56;--h:2.64"><span class="script">Devanagari</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-supportpilot/dyn8pc/hin_Deva/recall@1/tax/points">−0.4</span></strong> <small><span data-r="tax:test/belebele/e5-supportpilot/dyn8pc/hin_Deva/recall@1/tax/low">−3.6</span> to <span data-r="tax:test/belebele/e5-supportpilot/dyn8pc/hin_Deva/recall@1/tax/high">+2.6</span></small></span></div></div>
+<div class="recipe"><h4>Shipped recipe</h4><div class="line flat" data-ci="tax:test/belebele/e5-supportpilot/ship/hin_Latn/recall@1/tax" style="--p:0.00;--l:-1.77;--h:1.77"><span class="script">Roman</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-supportpilot/ship/hin_Latn/recall@1/tax/points">0.0</span></strong> <small><span data-r="tax:test/belebele/e5-supportpilot/ship/hin_Latn/recall@1/tax/low">−1.8</span> to <span data-r="tax:test/belebele/e5-supportpilot/ship/hin_Latn/recall@1/tax/high">+1.8</span></small></span></div><div class="line flat" data-ci="tax:test/belebele/e5-supportpilot/ship/hin_Deva/recall@1/tax" style="--p:-0.22;--l:-2.41;--h:1.97"><span class="script">Devanagari</span><span class="track" aria-hidden="true"><i></i><b></b></span><span class="val"><strong><span data-r="tax:test/belebele/e5-supportpilot/ship/hin_Deva/recall@1/tax/points">−0.2</span></strong> <small><span data-r="tax:test/belebele/e5-supportpilot/ship/hin_Deva/recall@1/tax/low">−2.4</span> to <span data-r="tax:test/belebele/e5-supportpilot/ship/hin_Deva/recall@1/tax/high">+2.0</span></small></span></div></div>
+
+<div class="axis" aria-hidden="true"><div><span>−10</span><span>0</span><span>+10</span></div></div>
+<figcaption class="note">Data: Belebele, a public reading dataset with the same questions in each language. <span data-r="tax:test/belebele/e5-base/ship/hin_Latn/n">454</span> test questions on <span data-r="tax:test/belebele/e5-base/ship/hin_Latn/n_passages">244</span> passages. Its Roman script is standard Hindi in Latin letters. It is not Hinglish, the everyday mix of Hindi and English.</figcaption>
+</figure>
+
+<h3>The recipes</h3>
+<ul>
+<li><strong>Plain int8</strong> (dynamic quantization in ONNX Runtime) rounds the model's stored numbers, and also the numbers flowing through it. A <em>scale</em> maps the rounded values back. “Per layer” shares one scale across a layer's stored numbers; “per channel” has many.</li>
+<li><strong>Shipped recipe</strong> gives each block of 128 numbers in a layer its own scale at 8 bits, and squeezes the word table to 4 bits.</li>
+<li><strong>Small-block fix</strong> uses blocks of 32 in the layers and keeps the word table at 8 bits.</li>
+</ul>
+
+<h2>Loss, size and speed</h2>
+<table role="table">
+<caption>Accuracy columns show points lost against full precision, on the Belebele test questions. A negative number means it did slightly better. Full-precision rows show the starting accuracy, as a percentage. Speed is the median time to embed one question from the separate support set, on one Mac.</caption>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Version</th><th role="columnheader" scope="col">English</th><th role="columnheader" scope="col">Hindi, Devanagari</th><th role="columnheader" scope="col">Hindi, Roman</th><th role="columnheader" scope="col">Size, MB</th><th role="columnheader" scope="col">Speed, ms</th></tr></thead>
+<tbody role="rowgroup">
+<tr class="group" role="row"><th role="rowheader" colspan="6" scope="rowgroup">e5-base</th></tr>
+<tr role="row"><th role="rowheader" scope="row">Full precision</th><td role="cell" data-h="English"><span data-r="metrics:scores/test/belebele/e5-base/fp32/eng_Latn/recall@1" data-x="100">92.3</span>%</td><td role="cell" data-h="Hindi, Devanagari"><span data-r="metrics:scores/test/belebele/e5-base/fp32/hin_Deva/recall@1" data-x="100">81.1</span>%</td><td role="cell" data-h="Hindi, Roman"><span data-r="metrics:scores/test/belebele/e5-base/fp32/hin_Latn/recall@1" data-x="100">45.6</span>%</td><td role="cell" data-h="Size, MB"><span data-r="sizes:e5-base/fp32/model_mb">1110</span></td><td role="cell" data-h="Speed, ms"><span data-r="latency:e5-base/fp32/median_ms">15.6</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Plain int8, per layer</th><td role="cell" data-h="English"><span data-r="tax:test/belebele/e5-base/dyn8/hin_Latn/recall@1/loss_english/points">2.9</span></td><td role="cell" data-h="Hindi, Devanagari"><span data-r="tax:test/belebele/e5-base/dyn8/hin_Deva/recall@1/loss_hindi/points">5.5</span></td><td role="cell" data-h="Hindi, Roman"><span data-r="tax:test/belebele/e5-base/dyn8/hin_Latn/recall@1/loss_hindi/points">5.9</span></td><td role="cell" data-h="Size, MB"><span data-r="sizes:e5-base/dyn8/model_mb">278</span></td><td role="cell" data-h="Speed, ms"><span data-r="latency:e5-base/dyn8/median_ms">7.0</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Plain int8, per channel</th><td role="cell" data-h="English"><span data-r="tax:test/belebele/e5-base/dyn8pc/hin_Latn/recall@1/loss_english/points">2.0</span></td><td role="cell" data-h="Hindi, Devanagari"><span data-r="tax:test/belebele/e5-base/dyn8pc/hin_Deva/recall@1/loss_hindi/points">4.8</span></td><td role="cell" data-h="Hindi, Roman"><span data-r="tax:test/belebele/e5-base/dyn8pc/hin_Latn/recall@1/loss_hindi/points">6.8</span></td><td role="cell" data-h="Size, MB"><span data-r="sizes:e5-base/dyn8pc/model_mb">279</span></td><td role="cell" data-h="Speed, ms"><span data-r="latency:e5-base/dyn8pc/median_ms">6.9</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Shipped recipe</th><td role="cell" data-h="English"><span data-r="tax:test/belebele/e5-base/ship/hin_Latn/recall@1/loss_english/points">−0.9</span></td><td role="cell" data-h="Hindi, Devanagari"><span data-r="tax:test/belebele/e5-base/ship/hin_Deva/recall@1/loss_hindi/points">0.7</span></td><td role="cell" data-h="Hindi, Roman"><span data-r="tax:test/belebele/e5-base/ship/hin_Latn/recall@1/loss_hindi/points">2.0</span></td><td role="cell" data-h="Size, MB"><span data-r="sizes:e5-base/ship/model_mb">209</span></td><td role="cell" data-h="Speed, ms"><span data-r="latency:e5-base/ship/median_ms">7.5</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Small-block fix</th><td role="cell" data-h="English"><span data-r="phase4_test:variants/block32/belebele/eng_Latn/recall@1/loss/points">−0.2</span></td><td role="cell" data-h="Hindi, Devanagari"><span data-r="phase4_test:variants/block32/belebele/hin_Deva/recall@1/loss/points">1.3</span></td><td role="cell" data-h="Hindi, Roman"><span data-r="phase4_test:variants/block32/belebele/hin_Latn/recall@1/loss/points">0.2</span></td><td role="cell" data-h="Size, MB"><span data-r="phase4_test:variants/block32/model_mb">289</span></td><td role="cell" data-h="Speed, ms"><span data-r="latency:e5-base/block32/median_ms">8.3</span></td></tr>
+</tbody>
+<tbody role="rowgroup">
+<tr class="group" role="row"><th role="rowheader" colspan="6" scope="rowgroup">Fine-tuned model</th></tr>
+<tr role="row"><th role="rowheader" scope="row">Full precision</th><td role="cell" data-h="English"><span data-r="metrics:scores/test/belebele/e5-supportpilot/fp32/eng_Latn/recall@1" data-x="100">89.6</span>%</td><td role="cell" data-h="Hindi, Devanagari"><span data-r="metrics:scores/test/belebele/e5-supportpilot/fp32/hin_Deva/recall@1" data-x="100">72.0</span>%</td><td role="cell" data-h="Hindi, Roman"><span data-r="metrics:scores/test/belebele/e5-supportpilot/fp32/hin_Latn/recall@1" data-x="100">44.9</span>%</td><td role="cell" data-h="Size, MB"><span data-r="sizes:e5-supportpilot/fp32/model_mb">1110</span></td><td role="cell" data-h="Speed, ms"><span data-r="latency:e5-supportpilot/fp32/median_ms">15.6</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Plain int8, per layer</th><td role="cell" data-h="English"><span data-r="tax:test/belebele/e5-supportpilot/dyn8/hin_Latn/recall@1/loss_english/points">2.4</span></td><td role="cell" data-h="Hindi, Devanagari"><span data-r="tax:test/belebele/e5-supportpilot/dyn8/hin_Deva/recall@1/loss_hindi/points">3.5</span></td><td role="cell" data-h="Hindi, Roman"><span data-r="tax:test/belebele/e5-supportpilot/dyn8/hin_Latn/recall@1/loss_hindi/points">−2.0</span></td><td role="cell" data-h="Size, MB"><span data-r="sizes:e5-supportpilot/dyn8/model_mb">278</span></td><td role="cell" data-h="Speed, ms"><span data-r="latency:e5-supportpilot/dyn8/median_ms">7.1</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Plain int8, per channel</th><td role="cell" data-h="English"><span data-r="tax:test/belebele/e5-supportpilot/dyn8pc/hin_Latn/recall@1/loss_english/points">2.2</span></td><td role="cell" data-h="Hindi, Devanagari"><span data-r="tax:test/belebele/e5-supportpilot/dyn8pc/hin_Deva/recall@1/loss_hindi/points">1.8</span></td><td role="cell" data-h="Hindi, Roman"><span data-r="tax:test/belebele/e5-supportpilot/dyn8pc/hin_Latn/recall@1/loss_hindi/points">−0.4</span></td><td role="cell" data-h="Size, MB"><span data-r="sizes:e5-supportpilot/dyn8pc/model_mb">279</span></td><td role="cell" data-h="Speed, ms"><span data-r="latency:e5-supportpilot/dyn8pc/median_ms">7.3</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Shipped recipe</th><td role="cell" data-h="English"><span data-r="tax:test/belebele/e5-supportpilot/ship/hin_Latn/recall@1/loss_english/points">0.2</span></td><td role="cell" data-h="Hindi, Devanagari"><span data-r="tax:test/belebele/e5-supportpilot/ship/hin_Deva/recall@1/loss_hindi/points">0.0</span></td><td role="cell" data-h="Hindi, Roman"><span data-r="tax:test/belebele/e5-supportpilot/ship/hin_Latn/recall@1/loss_hindi/points">0.2</span></td><td role="cell" data-h="Size, MB"><span data-r="sizes:e5-supportpilot/ship/model_mb">209</span></td><td role="cell" data-h="Speed, ms"><span data-r="latency:e5-supportpilot/ship/median_ms">8.0</span></td></tr>
+</tbody>
+</table>
+
+<h2>What to take from it</h2>
+<ul>
+<li><strong>Compression is the smaller problem.</strong> At full precision, e5-base already finds the right passage first for <span data-r="metrics:scores/test/belebele/e5-base/fp32/eng_Latn/recall@1" data-x="100">92.3</span>% of English questions but only <span data-r="metrics:scores/test/belebele/e5-base/fp32/hin_Latn/recall@1" data-x="100">45.6</span>% of Roman Hindi ones (Belebele).</li>
+<li><strong>The recipe matters on e5-base.</strong> Moving from plain int8 per channel to the small-block fix cut the Roman Hindi tax by <span data-r="phase4_test:drop_in_tax_triggering_cell/points">4.4</span> points (interval <span data-r="phase4_test:drop_in_tax_triggering_cell/low">0.9</span> to <span data-r="phase4_test:drop_in_tax_triggering_cell/high">7.9</span>, Belebele).</li>
+<li><strong>The recipe is not the whole story.</strong> The fine-tuned model showed no Roman Hindi tax on Belebele even with plain int8, so its clean result cannot be credited to the shipped recipe alone.</li>
+</ul>
+
+<h2>Results that are not clean</h2>
+<ul>
+<li>The small-block fix leaves a small Devanagari tax on Belebele: <span data-r="phase4_test:variants/block32/belebele/hin_Deva/recall@1/tax/points">+1.5</span> (interval <span data-r="phase4_test:variants/block32/belebele/hin_Deva/recall@1/tax/low">+0.2</span> to <span data-r="phase4_test:variants/block32/belebele/hin_Deva/recall@1/tax/high">+3.1</span>).</li>
+<li>The shipped recipe still taxes Roman Hindi when used on e5-base: <span data-r="tax:test/belebele/e5-base/ship/hin_Latn/recall@1/tax/points">+2.9</span> (interval <span data-r="tax:test/belebele/e5-base/ship/hin_Latn/recall@1/tax/low">+0.9</span> to <span data-r="tax:test/belebele/e5-base/ship/hin_Latn/recall@1/tax/high">+4.9</span>), Belebele.</li>
+<li>Plain int8 per layer showed a clear Roman Hindi tax on the half of Belebele used for choosing, but on the test half its interval crosses zero.</li>
+<li>The e5-base tax did not appear on my support questions, which include casual Hinglish. With plain int8 per channel on e5-base, the Hinglish tax was <span data-r="tax:test/support/e5-base/dyn8pc/hinglish/recall@1/tax/points">−6.2</span> (interval <span data-r="tax:test/support/e5-base/dyn8pc/hinglish/recall@1/tax/low">−13.7</span> to <span data-r="tax:test/support/e5-base/dyn8pc/hinglish/recall@1/tax/high">+1.0</span>), which leans towards English losing more but crosses zero. This set is small, with <span data-r="tax:test/support/e5-base/ship/hinglish/n">97</span> test questions, so its intervals are wide.</li>
+<li>For the fine-tuned model with the shipped recipe, the Hinglish tax on that set was <span data-r="tax:test/support/e5-supportpilot/ship/hinglish/recall@1/tax/points">+3.1</span> (interval <span data-r="tax:test/support/e5-supportpilot/ship/hinglish/recall@1/tax/low">−2.1</span> to <span data-r="tax:test/support/e5-supportpilot/ship/hinglish/recall@1/tax/high">+8.3</span>). Compressing only its layers, one half of that recipe, did show one: <span data-r="tax:test/support/e5-supportpilot/mm8/hinglish/recall@1/tax/points">+5.2</span> (interval <span data-r="tax:test/support/e5-supportpilot/mm8/hinglish/recall@1/tax/low">+1.1</span> to <span data-r="tax:test/support/e5-supportpilot/mm8/hinglish/recall@1/tax/high">+9.6</span>). “No measurable gap” is not proof of no gap.</li>
+<li>Two smaller public models, e5-small and MiniLM, were also tested. Most of their results crossed zero, but plain int8 per layer on e5-small taxed Devanagari on Belebele: <span data-r="tax:test/belebele/e5-small/dyn8/hin_Deva/recall@1/tax/points">+5.1</span> (interval <span data-r="tax:test/belebele/e5-small/dyn8/hin_Deva/recall@1/tax/low">+2.0</span> to <span data-r="tax:test/belebele/e5-small/dyn8/hin_Deva/recall@1/tax/high">+8.2</span>).</li>
+</ul>
+
+<h2>Method</h2>
+<p>I compared four models, each at full precision and in five compressed forms, using two datasets. In Belebele, questions and passages are in the same language, and each question searches <span data-r="ranks/e5-base-fp32:tasks/0/passage" data-f="unique">488</span> passages. In the support set, the same question is written in English, Devanagari and Hinglish, and searches <span data-r="reproduce:n_passages">100</span> support passages, which are in English.</p>
+<p>Both datasets were split in half by passage. The recipe to fix, and the fix itself, were chosen on one half; every accuracy number on this page comes from the other. Intervals come from redrawing the test passages at random <span data-r="tax:draws">10,000</span> times.</p>
+<p><strong>Likely cause, not proven:</strong> plain int8 uses a single scale for everything entering a layer. That was the largest rounding error I found in it on e5-base. The other two recipes use finer scales.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>The support questions were generated by Gemini, not written by customers. Their English and Devanagari versions were drafted by an AI model and checked by one person.</li>
+<li>Speed was measured on one Mac, in one session, without intervals. Treat gaps under 1 ms as a tie.</li>
+<li>The intervals are not corrected for making many comparisons. Of <span data-r="tax:intervals_excluding_zero_uncorrected/test/recall@1/tested">80</span> test comparisons across the four models, <span data-r="tax:intervals_excluding_zero_uncorrected/test/recall@1/tax_above_zero">4</span> showed Hindi losing more and <span data-r="tax:intervals_excluding_zero_uncorrected/test/recall@1/tax_below_zero">2</span> showed English losing more. A few would do so by chance.</li>
+<li>The small-block fix makes a larger file than the shipped recipe (<span data-r="phase4_test:variants/block32/model_mb">289</span> against <span data-r="sizes:e5-base/ship/model_mb">209</span> MB), and the two were not tested directly against each other.</li>
+<li>The rule for choosing which result to fix was written after I had seen the e5-small results, though before any other model's.</li>
+</ul>
+</main>
+</body>
+</html>

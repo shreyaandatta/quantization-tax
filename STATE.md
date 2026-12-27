@@ -26,6 +26,11 @@
 - Speed (M2, 8 GB, AC power, Low Power Mode off; `results/latency.json`): e5-base median ms per question fp32 15.6, `dyn8pc` 6.9, `ship` 7.5, `block32` 8.3. No intervals, so gaps under 1 ms are only indicative.
 - Next: Phase 5 (page, README, then ask before anything goes online).
 
+## Phase 5 (local part done, nothing online)
+- Done: `site/index.html` (rebuild and number check: `.venv/bin/python src/site.py`), `README.md`; page viewed at desktop and phone width.
+- Key: 164 page numbers match `results/`. Still to choose: licence, name/link on the page. Commits already use the GitHub noreply address.
+- Next, each after a yes: GitHub repo and push, Vercel deploy of `site/`, Hugging Face upload of `support_parallel.csv` (user logs in first), LinkedIn draft.
+
 ## Notes for later
 - Devanagari drafts are word for word the Hinglish in Devanagari script, so those two differ only in script.
 - `p041-h0` and `p098-h0` are the same question for two different passages (from the SupportPilot data).
