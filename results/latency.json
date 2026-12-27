@@ -1,0 +1,226 @@
+{
+ "e5-base": {
+  "fp32": {
+   "n": 450,
+   "median_ms": 15.552562501397915,
+   "p90_ms": 23.097165998478886,
+   "median_ms_english": 14.272145501308842,
+   "median_ms_devanagari": 16.249854501438676,
+   "median_ms_hinglish": 15.379750000647618
+  },
+  "dyn8": {
+   "n": 450,
+   "median_ms": 6.990666999627138,
+   "p90_ms": 12.59879200006253,
+   "median_ms_english": 6.679687001451384,
+   "median_ms_devanagari": 7.401979000860592,
+   "median_ms_hinglish": 7.181979000961292
+  },
+  "dyn8pc": {
+   "n": 450,
+   "median_ms": 6.89847949979594,
+   "p90_ms": 11.608166998485103,
+   "median_ms_english": 6.327395500193234,
+   "median_ms_devanagari": 7.195000000137952,
+   "median_ms_hinglish": 6.793812499381602
+  },
+  "mm8": {
+   "n": 450,
+   "median_ms": 7.444499999110121,
+   "p90_ms": 12.742375001835171,
+   "median_ms_english": 6.702437502099201,
+   "median_ms_devanagari": 7.880332999775419,
+   "median_ms_hinglish": 7.465312499334686
+  },
+  "tab4": {
+   "n": 450,
+   "median_ms": 15.408041999762645,
+   "p90_ms": 23.689417001151014,
+   "median_ms_english": 14.485584000794915,
+   "median_ms_devanagari": 16.40985400081263,
+   "median_ms_hinglish": 16.009853998184553
+  },
+  "ship": {
+   "n": 450,
+   "median_ms": 7.5188955015619285,
+   "p90_ms": 13.98579199667438,
+   "median_ms_english": 7.377979000011692,
+   "median_ms_devanagari": 7.655812498342129,
+   "median_ms_hinglish": 7.7632914999412606
+  },
+  "skip12": {
+   "n": 450,
+   "median_ms": 8.330812501299079,
+   "p90_ms": 12.84937499804073,
+   "median_ms_english": 7.7860205001343274,
+   "median_ms_devanagari": 8.46068750070117,
+   "median_ms_hinglish": 8.673166999869864
+  },
+  "skip24": {
+   "n": 450,
+   "median_ms": 10.602041998936329,
+   "p90_ms": 18.255499999213498,
+   "median_ms_english": 9.70995799798402,
+   "median_ms_devanagari": 11.016021000614273,
+   "median_ms_hinglish": 11.53725000222039
+  },
+  "block32": {
+   "n": 450,
+   "median_ms": 8.278583001811057,
+   "p90_ms": 13.604249998024898,
+   "median_ms_english": 7.774020999931963,
+   "median_ms_devanagari": 8.459479000521242,
+   "median_ms_hinglish": 8.646729000247433
+  }
+ },
+ "e5-supportpilot": {
+  "fp32": {
+   "n": 450,
+   "median_ms": 15.638687502359971,
+   "p90_ms": 24.144833001628285,
+   "median_ms_english": 14.891228998749284,
+   "median_ms_devanagari": 16.722750500775874,
+   "median_ms_hinglish": 15.691958498791791
+  },
+  "dyn8": {
+   "n": 450,
+   "median_ms": 7.126583001081599,
+   "p90_ms": 12.966708000021754,
+   "median_ms_english": 6.760645999747794,
+   "median_ms_devanagari": 7.16212500083202,
+   "median_ms_hinglish": 7.358458500675624
+  },
+  "dyn8pc": {
+   "n": 450,
+   "median_ms": 7.323292000364745,
+   "p90_ms": 12.572957999509526,
+   "median_ms_english": 6.767250000848435,
+   "median_ms_devanagari": 7.819083000867977,
+   "median_ms_hinglish": 7.806312498360057
+  },
+  "mm8": {
+   "n": 450,
+   "median_ms": 7.743854499494773,
+   "p90_ms": 12.43645800059312,
+   "median_ms_english": 7.051291499010404,
+   "median_ms_devanagari": 8.188334000806208,
+   "median_ms_hinglish": 8.017333499083179
+  },
+  "tab4": {
+   "n": 450,
+   "median_ms": 15.831979500944726,
+   "p90_ms": 24.03500000218628,
+   "median_ms_english": 14.981895499659004,
+   "median_ms_devanagari": 16.22531249995518,
+   "median_ms_hinglish": 16.35666649963241
+  },
+  "ship": {
+   "n": 450,
+   "median_ms": 8.045187500101747,
+   "p90_ms": 11.928208998142509,
+   "median_ms_english": 7.474208499843371,
+   "median_ms_devanagari": 8.584291499573737,
+   "median_ms_hinglish": 8.139292000123532
+  }
+ },
+ "e5-small": {
+  "fp32": {
+   "n": 450,
+   "median_ms": 5.743833498854656,
+   "p90_ms": 9.446374999242835,
+   "median_ms_english": 5.58541700047499,
+   "median_ms_devanagari": 5.788374999610824,
+   "median_ms_hinglish": 5.836353999256971
+  },
+  "dyn8": {
+   "n": 450,
+   "median_ms": 3.5003334978682688,
+   "p90_ms": 5.386291999457171,
+   "median_ms_english": 3.1532494995190063,
+   "median_ms_devanagari": 3.539625002304092,
+   "median_ms_hinglish": 3.676020998682361
+  },
+  "dyn8pc": {
+   "n": 450,
+   "median_ms": 3.614437498981715,
+   "p90_ms": 5.397875000198837,
+   "median_ms_english": 3.4184165015176404,
+   "median_ms_devanagari": 3.764624500036007,
+   "median_ms_hinglish": 3.5819584991259035
+  },
+  "mm8": {
+   "n": 450,
+   "median_ms": 3.6551670000335434,
+   "p90_ms": 5.696874999557622,
+   "median_ms_english": 3.5265205005998723,
+   "median_ms_devanagari": 3.7617289999616332,
+   "median_ms_hinglish": 3.793895499256905
+  },
+  "tab4": {
+   "n": 450,
+   "median_ms": 5.7242084985773545,
+   "p90_ms": 9.892041998682544,
+   "median_ms_english": 5.350062498109764,
+   "median_ms_devanagari": 5.97235399800411,
+   "median_ms_hinglish": 5.868458500117413
+  },
+  "ship": {
+   "n": 450,
+   "median_ms": 3.8126455001474824,
+   "p90_ms": 5.9346669986553025,
+   "median_ms_english": 3.6771249997400446,
+   "median_ms_devanagari": 3.874958500091452,
+   "median_ms_hinglish": 3.8976875021035085
+  }
+ },
+ "minilm": {
+  "fp32": {
+   "n": 450,
+   "median_ms": 5.063353999503306,
+   "p90_ms": 6.895792001159862,
+   "median_ms_english": 4.752583499794127,
+   "median_ms_devanagari": 5.145833500137087,
+   "median_ms_hinglish": 5.369687498387066
+  },
+  "dyn8": {
+   "n": 450,
+   "median_ms": 3.1206245002977084,
+   "p90_ms": 4.680166999605717,
+   "median_ms_english": 2.9439375011861557,
+   "median_ms_devanagari": 3.389187499124091,
+   "median_ms_hinglish": 3.1645415001548827
+  },
+  "dyn8pc": {
+   "n": 450,
+   "median_ms": 3.408271501029958,
+   "p90_ms": 4.922291998809669,
+   "median_ms_english": 3.1356665003841044,
+   "median_ms_devanagari": 3.5620005019154632,
+   "median_ms_hinglish": 3.4722705004242016
+  },
+  "mm8": {
+   "n": 450,
+   "median_ms": 3.1307499993999954,
+   "p90_ms": 4.5219159983389545,
+   "median_ms_english": 2.8899579992867075,
+   "median_ms_devanagari": 3.3309794998785947,
+   "median_ms_hinglish": 3.216354502001195
+  },
+  "tab4": {
+   "n": 450,
+   "median_ms": 4.795749500772217,
+   "p90_ms": 7.593041998916306,
+   "median_ms_english": 4.6097084996290505,
+   "median_ms_devanagari": 4.9686040001688525,
+   "median_ms_hinglish": 4.869853999480256
+  },
+  "ship": {
+   "n": 450,
+   "median_ms": 3.430124997976236,
+   "p90_ms": 5.0218340002174955,
+   "median_ms_english": 3.257436997955665,
+   "median_ms_devanagari": 3.587979001167696,
+   "median_ms_hinglish": 3.5097085001325468
+  }
+ }
+}

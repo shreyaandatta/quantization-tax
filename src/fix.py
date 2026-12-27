@@ -4,7 +4,8 @@ HF_HUB_OFFLINE=1 .venv/bin/python src/fix.py plan      -> results/phase4_plan.js
 HF_HUB_OFFLINE=1 .venv/bin/python src/fix.py measure   -> results/ranks/e5-base-FIX.json (prints no scores)
 .venv/bin/python src/fix.py choose                     -> results/phase4_choice.json (dev only)
 .venv/bin/python src/fix.py test                       -> results/phase4_test.json, results/phase4_table.csv
-The rule is in BUILD.md section 4, "Phase 4 rule". Each step refuses to overwrite its result.
+.venv/bin/python src/fix.py table                      -> only the table again, e.g. after src/latency.py
+The rule is in BUILD.md section 4, "Phase 4 rule". The JSON results are never overwritten.
 """
 
 import csv
@@ -138,19 +139,31 @@ def test():
     save("test", {"split": "test", "unit": "points", "intervals": "95%, uncorrected", "best_fix": best,
                   "fix_works": bool(key and key["low"] > 0), "drop_in_tax_triggering_cell": key,
                   "drop_in_tax_all": drops, "variants": out})
-    with (RESULTS / "phase4_table.csv").open("w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["variant", "model_mb", "dataset", "language", "recall@1", "loss", "loss_low", "loss_high",
-                    "tax", "tax_low", "tax_high"])
-        for v in names:
-            for d in HINDI:
-                for lang, x in out[v][d].items():
-                    x = x["recall@1"]
-                    w.writerow([v, round(size(v), 1), d, lang, *(round(n, 2) for n in (
-                        x["score"], *x["loss"].values(), *x.get("tax", {}).values()))])
-    print((RESULTS / "phase4_table.csv").read_text())
+    table()
     print("drop in tax, triggering cell:", key)
 
 
+def table():
+    """Loss and size from phase4_test.json, speed from latency.json. Computes no score."""
+    out = load("test")["variants"]
+    path = RESULTS / "latency.json"
+    speed = json.loads(path.read_text())[MODEL] if path.exists() else {}
+    with (RESULTS / "phase4_table.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["variant", "model_mb", "dataset", "language", "recall@1", "loss", "loss_low", "loss_high",
+                    "tax", "tax_low", "tax_high", "median_ms", "median_ms_language"])
+        for v in out:
+            for d in HINDI:
+                for lang, x in out[v][d].items():
+                    x = x["recall@1"]
+                    tax = [round(n, 2) for n in x["tax"].values()] if "tax" in x else [""] * 3
+                    # Timed on support questions only: median_ms is over all of them, so it repeats per variant.
+                    ms = [speed.get(v, {}).get(k) for k in ("median_ms", f"median_ms_{lang}")]
+                    w.writerow([v, round(out[v]["model_mb"], 1), d, lang, round(x["score"], 2),
+                                *(round(n, 2) for n in x["loss"].values()), *tax,
+                                *("" if m is None else round(m, 2) for m in ms)])
+    print((RESULTS / "phase4_table.csv").read_text())
+
+
 if __name__ == "__main__":
-    {"plan": plan, "measure": measure, "choose": choose, "test": test}[sys.argv[1]]()
+    {"plan": plan, "measure": measure, "choose": choose, "test": test, "table": table}[sys.argv[1]]()

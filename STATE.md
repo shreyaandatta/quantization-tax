@@ -20,10 +20,11 @@
 - Key: fine-tuned `ship` shows no recall@1 tax on any set. Phase 4 trigger passed (2 of 40 cells, both e5-base plain dynamic int8 on Roman Hindi); cell to fix: e5-base `dyn8pc`, +6.7 points on dev, +4.8 on test.
 - Next: Phase 4 (accuracy and size), then run `src/latency.py` once with other apps closed (needs the user).
 
-## Phase 4 (done except speed)
+## Phase 4 (done)
 - Done: `src/diagnose.py`, `src/fix.py`; fix `block32` (e5-base: same token table, layers 8-bit in blocks of 32) chosen on dev; table in `results/phase4_table.csv`.
 - Key: test Roman Hindi tax `dyn8pc` +4.85, `block32` +0.44 [-1.11, +2.06]; size 279 / 289 MB (`ship` 209). Not clean: `block32` Devanagari tax +1.54 [0.22, 3.06], `ship` on e5-base Roman +2.86 [0.88, 4.94] (uncorrected). Cause likely, not proven.
-- Next: run `HF_HUB_OFFLINE=1 .venv/bin/python src/latency.py` with other apps closed (ask the user), add speed to the table, then Phase 5.
+- Speed (M2, 8 GB, AC power, Low Power Mode off; `results/latency.json`): e5-base median ms per question fp32 15.6, `dyn8pc` 6.9, `ship` 7.5, `block32` 8.3. No intervals, so gaps under 1 ms are only indicative.
+- Next: Phase 5 (page, README, then ask before anything goes online).
 
 ## Notes for later
 - Devanagari drafts are word for word the Hinglish in Devanagari script, so those two differ only in script.
