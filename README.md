@@ -58,7 +58,7 @@ The tax is shown as a dot with a 95% interval: the range of values that fit the 
 - Speed was measured on one Mac, in one session, without intervals. Treat gaps under 1 ms as a tie.
 - The intervals are not corrected for making many comparisons. Of 80 test comparisons across the four models, 4 showed Hindi losing more and 2 showed English losing more. A few would do so by chance.
 - The small-block fix makes a larger file than the shipped recipe (289 against 209 MB), and the two were not tested directly against each other.
-- The rule for choosing which result to fix was written after I had seen the e5-small results, though before any other model's.
+- The rule for choosing which result to fix was written after I had seen the e5-small results, though before any other model's. The rule is in [PHASE4_RULE.md](PHASE4_RULE.md).
 
 ## How to reproduce
 
