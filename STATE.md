@@ -33,6 +33,5 @@
 
 ## Notes for later
 - Devanagari drafts are word for word the Hinglish in Devanagari script, so those two differ only in script.
-- `p041-h0` and `p098-h0` are the same question for two different passages (from the SupportPilot data).
 - Close Blender, Chrome and other heavy apps before latency tests (the Mac was swapping in Phase 1).
 - Before publishing: `BUILD*.md` and `.claude/` are deliberately not committed.

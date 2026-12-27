@@ -46,6 +46,9 @@ th,td{padding:8px 0 8px 14px;text-align:right;vertical-align:baseline;border-bot
 thead th{font-size:14px;line-height:1.35;vertical-align:bottom;font-weight:600}
 th:first-child{text-align:left;padding-left:0;font-weight:500}
 .group th{padding-top:22px;font-weight:650}
+a{color:var(--down);text-underline-offset:3px}
+footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--soft)}
+footer p{margin:0 0 4px}
 @media (max-width:600px){
  body{font-size:16px}
  main{padding:32px 16px 48px}
@@ -155,6 +158,10 @@ th:first-child{text-align:left;padding-left:0;font-weight:500}
 <li>The small-block fix makes a larger file than the shipped recipe (<span data-r="phase4_test:variants/block32/model_mb">289</span> against <span data-r="sizes:e5-base/ship/model_mb">209</span> MB), and the two were not tested directly against each other.</li>
 <li>The rule for choosing which result to fix was written after I had seen the e5-small results, though before any other model's.</li>
 </ul>
+<footer>
+<p><a href="https://github.com/shreyaandatta/quantization-tax">Source code and results on GitHub</a></p>
+<p>Code: MIT. Question set: <a href="https://github.com/shreyaandatta/quantization-tax/blob/main/data/LICENSE">CC BY 4.0</a>.</p>
+</footer>
 </main>
 </body>
 </html>
